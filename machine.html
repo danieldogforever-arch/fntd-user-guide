@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FNTD Unit Machine</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="machine">
+<div class="wrap">
+  <div class="page-title"><h1>Unit Machine</h1><p>Search any FNTD Legacy unit, test enchants and boosts, or build a team</p></div>
+  <div class="tabs">
+    <button class="tab on" data-mode="unit">Unit Machine</button>
+    <button class="tab" data-mode="team">Team Builder</button>
+  </div>
+
+  <section id="mode-unit">
+    <div class="row">
+      <div class="searchbox"><input id="q" placeholder="Search a unit…" autocomplete="off"><div class="suggest" id="sugg"></div></div>
+      <button class="btn" id="dirBtn">Unit Directory</button>
+    </div>
+    <div class="panel dir" id="dir" hidden></div>
+    <div id="unit"></div>
+  </section>
+
+  <section id="mode-team" hidden>
+    <div class="panel">
+      <div class="slots" id="slots"></div>
+      <div class="picker" id="picker" hidden>
+        <div class="row"><div class="searchbox"><input id="pq" placeholder="Pick a unit for this slot…" autocomplete="off"></div>
+        <button class="btn" id="pclose">Cancel</button></div>
+        <div class="dir-grid" id="pgrid"></div>
+      </div>
+      <div class="team-total" id="ttotal"></div>
+      <h2 style="margin:6px 0 8px">Suggestions</h2>
+      <div class="sugg" id="tsugg"></div>
+      <p class="muted" style="font-size:13px;margin:12px 0 0">Team DPS uses every unit at max level with all placements down. Boosters apply automatically to every other unit (only the highest damage boost and the highest speed boost count). Assumes every unit is in range of the boosters.</p>
+    </div>
+  </section>
+</div>
+<script src="js/core.js"></script>
+<script src="js/machine.js"></script>
+</body>
+</html>

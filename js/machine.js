@@ -1,0 +1,303 @@
+(async function () {
+  const F = await FNTD.load();
+  if (F.inFrame) document.body.classList.add('framed');
+  const $ = (id) => document.getElementById(id);
+  const SPARK = `<svg viewBox="0 0 24 24"><path fill="#e6b8ff" d="M10 2c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path fill="#f4dcff" d="M18.5 13c.3 2.2 1.1 3 3.3 3.3-2.2.3-3 1.1-3.3 3.3-.3-2.2-1.1-3-3.3-3.3 2.2-.3 3-1.1 3.3-3.3zM19 2.5c.2 1.4.7 1.9 2.1 2.1-1.4.2-1.9.7-2.1 2.1-.2-1.4-.7-1.9-2.1-2.1 1.4-.2 1.9-.7 2.1-2.1z"/></svg>`;
+  const boosters = F.units.filter((u) => F.isBooster(u) && F.hasStats(u));
+  const sorted = F.units.slice().sort((a, b) => a.name.localeCompare(b.name));
+
+  /* ---------------- tabs ---------------- */
+  document.querySelectorAll('.tab[data-mode]').forEach((b) =>
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.tab[data-mode]').forEach((x) => x.classList.toggle('on', x === b));
+      $('mode-unit').hidden = b.dataset.mode !== 'unit';
+      $('mode-team').hidden = b.dataset.mode !== 'team';
+      if (b.dataset.mode === 'team') renderTeam();
+    })
+  );
+
+  /* ---------------- search ---------------- */
+  const q = $('q'), sugg = $('sugg');
+  let act = 0, results = [];
+  function drawSugg() {
+    sugg.innerHTML = results.slice(0, 8).map((u, i) => `<div class="sitem ${i === act ? 'act' : ''}" data-id="${u.id}">
+      ${F.card(u, { size: 40, link: false })}<span class="nm">${F.esc(u.name)}</span>
+      ${u.rarity ? `<span class="pill rar" style="--g:${F.grad(u)}">${u.rarity}</span>` : ''}</div>`).join('');
+  }
+  q.addEventListener('input', () => {
+    results = F.search(q.value); act = 0; drawSugg();
+    // spelled right? show it right away
+    const exact = F.units.find((u) => u.name.toLowerCase() === q.value.trim().toLowerCase());
+    if (exact) show(exact.id);
+  });
+  q.addEventListener('keydown', (e) => {
+    if (!results.length) return;
+    if (e.key === 'ArrowDown') { act = Math.min(act + 1, Math.min(results.length, 8) - 1); drawSugg(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { act = Math.max(act - 1, 0); drawSugg(); e.preventDefault(); }
+    if (e.key === 'Enter') { pick(results[act].id); }
+    if (e.key === 'Escape') { results = []; drawSugg(); }
+  });
+  sugg.addEventListener('click', (e) => { const it = e.target.closest('.sitem'); if (it) pick(it.dataset.id); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.searchbox')) { results = []; drawSugg(); } });
+  function pick(id) { results = []; drawSugg(); q.value = F.byId[id].name; q.blur(); show(id, true); }
+
+  /* ---------------- directory ---------------- */
+  const dir = $('dir');
+  const filt = { rarity: new Set(), stage: new Set(), type: new Set(), booster: false };
+  const types = [...new Set(F.units.flatMap((u) => (u.levels || []).map((l) => l.type)).filter(Boolean))];
+  $('dirBtn').addEventListener('click', () => { dir.hidden = !dir.hidden; if (!dir.hidden) drawDir(); });
+  function chips(group, items) {
+    return items.map((x) => `<span class="chip ${filt[group].has(x) ? 'on' : ''}" data-g="${group}" data-v="${x}">${x}</span>`).join('');
+  }
+  function drawDir() {
+    const list = sorted.filter((u) =>
+      (!filt.rarity.size || filt.rarity.has(u.rarity)) &&
+      (!filt.stage.size || filt.stage.has(u.category)) &&
+      (!filt.type.size || filt.type.has(F.typeOf(u))) &&
+      (!filt.booster || F.isBooster(u)));
+    list.sort((a, b) => ((F.rarity[b.rarity] || { order: -1 }).order - (F.rarity[a.rarity] || { order: -1 }).order) || a.name.localeCompare(b.name));
+    dir.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Unit Directory</h2>
+      <button class="btn" id="dirClose">Close</button></div>
+      <div class="filters" style="margin-top:10px">
+        <div class="row"><label>Rarity</label>${chips('rarity', F.game.rarities.map((r) => r.id))}</div>
+        <div class="row"><label>Stage</label>${chips('stage', F.game.stages)}
+          <span class="chip ${filt.booster ? 'on' : ''}" data-g="booster">Booster</span></div>
+        ${types.length ? `<div class="row"><label>Type</label>${chips('type', types)}</div>` : ''}
+      </div>
+      <div class="muted" style="margin-top:8px;font-weight:800">${list.length} unit${list.length === 1 ? '' : 's'}</div>
+      <div class="dir-grid">${list.map((u) => F.card(u, { size: 96, name: true })).join('') || '<p class="muted">No units match those filters.</p>'}</div>`;
+    $('dirClose').onclick = () => (dir.hidden = true);
+  }
+  dir.addEventListener('click', (e) => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    if (c.dataset.g === 'booster') filt.booster = !filt.booster;
+    else { const s = filt[c.dataset.g]; s.has(c.dataset.v) ? s.delete(c.dataset.v) : s.add(c.dataset.v); }
+    drawDir();
+  });
+
+  /* ---------------- unit view ---------------- */
+  const st = { id: null, lv: 0, enchant: 'none', shiny: false, dmgB: 'none', cdB: 'none', customDmg: 1.5, customCd: 0.7, vsBoss: false };
+  window.FNTD_MACHINE = { show: (id, scroll) => { document.querySelector('.tab[data-mode=unit]').click(); dir.hidden = true; show(id, scroll); } };
+
+  function boostVal(kind) {
+    const sel = kind === 'dmg' ? st.dmgB : st.cdB;
+    if (sel === 'none') return 1;
+    if (sel === 'custom') return Number(kind === 'dmg' ? st.customDmg : st.customCd) || 1;
+    const [id, sh] = sel.split('|');
+    const b = F.buffOf(F.byId[id], null, sh === 's');
+    return kind === 'dmg' ? b.dmg : b.cd;
+  }
+  function boostOptions(kind, cur) {
+    const opts = [`<option value="none">None</option>`];
+    boosters.forEach((u) => {
+      ['', 's'].forEach((sh) => {
+        const b = F.buffOf(u, null, sh === 's'); const m = kind === 'dmg' ? b.dmg : b.cd;
+        if (m === 1) return;
+        const v = u.id + '|' + sh;
+        opts.push(`<option value="${v}" ${cur === v ? 'selected' : ''}>${F.esc(u.name)}${sh ? ' (Shiny)' : ''} · ${F.num(m, 3)}x</option>`);
+      });
+    });
+    opts.push(`<option value="custom" ${cur === 'custom' ? 'selected' : ''}>Custom…</option>`);
+    return opts.join('').replace(`value="${cur}"`, `value="${cur}" selected`);
+  }
+
+  function show(id, scroll) {
+    const u = F.byId[id]; if (!u) return;
+    if (st.id !== id) { st.id = id; st.lv = F.maxLv(u); }
+    q.value = u.name;
+    history.replaceState(null, '', '#unit=' + id);
+    drawUnit();
+    if (scroll) $('unit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function drawUnit() {
+    const u = F.byId[st.id]; const el = $('unit');
+    const type = F.typeOf(u, st.lv);
+    const badges = [
+      u.rarity ? `<span class="pill rar" style="--g:${F.grad(u)}">${u.rarity}</span>` : '',
+      type ? `<span class="pill type">${F.esc(type)}</span>` : '',
+      u.category ? `<span class="pill">${u.category}</span>` : '',
+      F.isBooster(u) ? '<span class="pill boost">Booster</span>' : '',
+    ].join('');
+    const left = `<div><div class="bigcard">${F.card(u, { link: false, size: 300 })}
+        <button class="shiny-btn ${st.shiny ? 'on' : ''}" id="shiny" title="Shiny: +${F.game.shinyBonus * 100}% ${F.isBooster(u) ? 'boost' : 'damage'}">${SPARK}</button></div>
+      <div class="uname">${F.esc(u.name)}${st.shiny ? ' ✦' : ''}</div><div class="badges">${badges}</div></div>`;
+
+    if (!F.hasStats(u)) {
+      el.innerHTML = `<div class="unit-view">${left}<div class="panel"><h2 style="margin-top:0">Stats coming soon</h2>
+        <p class="muted">This unit's stats haven't been added to the guide yet.</p></div></div>`;
+      $('shiny').onclick = () => { st.shiny = !st.shiny; drawUnit(); };
+      return;
+    }
+    const o = { enchant: st.enchant, shiny: st.shiny, dmgBoost: boostVal('dmg'), cdBoost: boostVal('cd'), vsBoss: st.vsBoss };
+    const s = F.stats(u, st.lv, o);
+    const ench = F.enchant[st.enchant];
+    const cls = (k) => (s.mod[k] ? 'boosted' : '');
+    const buff = F.isBooster(u) ? F.buffOf(u, st.lv, st.shiny) : null;
+
+    const tiles = `<div class="tiles">
+      <div class="tile hi"><div class="k">Total DPS (×${s.placements})</div><div class="v ${s.mod.dmg || s.mod.cd ? 'boosted' : ''}">${F.num(s.total)}</div></div>
+      <div class="tile"><div class="k">DPS per unit</div><div class="v ${s.mod.dmg || s.mod.cd ? 'boosted' : ''}">${F.num(s.dps)}</div></div>
+      <div class="tile"><div class="k">Damage</div><div class="v ${cls('dmg')}">${F.num(s.dmg, 2)}</div></div>
+      <div class="tile"><div class="k">Cooldown</div><div class="v ${cls('cd')}">${F.cd(s.cd)}</div></div>
+      <div class="tile"><div class="k">Range</div><div class="v ${cls('rng')}">${F.num(s.rng, 1)}</div></div>
+      <div class="tile"><div class="k">Placements</div><div class="v">${s.placements}</div></div>
+      <div class="tile"><div class="k">Placement cost</div><div class="v" style="color:#ffe27a">${F.money(F.placeCost(u))}</div></div>
+      <div class="tile"><div class="k">Cost to max (1 unit)</div><div class="v" style="color:#ffe27a">${F.money(F.totalCost(u))}</div></div>
+      <div class="tile"><div class="k">Cost to max (all)</div><div class="v" style="color:#ffe27a">${F.money(F.totalCost(u) * s.placements)}</div></div>
+      ${buff ? `<div class="tile" style="grid-column:1/-1;border-color:rgba(125,255,207,.6)"><div class="k">Boost to nearby units</div><div class="v" style="color:#7dffcf">
+        ${[buff.dmg !== 1 ? 'Damage ' + F.num(buff.dmg, 3) + 'x' : '', buff.cd !== 1 ? 'Cooldown ' + F.num(buff.cd, 3) + 'x' : '', buff.rng !== 1 ? 'Range ' + F.num(buff.rng, 3) + 'x' : ''].filter(Boolean).join(' · ')}</div></div>` : ''}
+    </div>`;
+
+    const lvls = u.levels.map((l, i) => `<span class="chip ${i === st.lv ? 'on' : ''}" data-lv="${i}">Lv ${i + 1}</span>`).join('');
+    const opts = `<div class="opts">
+      <div class="opt"><label>Level</label><div class="lvls" id="lvls">${lvls}</div></div>
+      <div class="opt"><label>Enchant</label><select id="ench">${F.game.enchants.map((e) => `<option value="${e.id}" ${e.id === st.enchant ? 'selected' : ''}>${F.esc(e.name)}</option>`).join('')}</select></div>
+      <div class="opt"><label>Damage boost (booster)</label><select id="dmgB">${boostOptions('dmg', st.dmgB)}</select>
+        ${st.dmgB === 'custom' ? `<input class="num-in" id="cDmg" type="number" step="0.05" min="1" value="${st.customDmg}" style="margin-top:6px" title="Damage multiplier, like 1.5">` : ''}</div>
+      <div class="opt"><label>Speed boost (booster)</label><select id="cdB">${boostOptions('cd', st.cdB)}</select>
+        ${st.cdB === 'custom' ? `<input class="num-in" id="cCd" type="number" step="0.05" min="0.1" max="1" value="${st.customCd}" style="margin-top:6px" title="Cooldown multiplier, like 0.7">` : ''}</div>
+      ${ench && ench.boss ? `<div class="opt"><label>Target</label><div class="row"><span class="chip ${!st.vsBoss ? 'on' : ''}" data-boss="0">Normal</span><span class="chip ${st.vsBoss ? 'on' : ''}" data-boss="1">Boss</span></div></div>` : ''}
+    </div>`;
+
+    const rows = u.levels.map((l, i) => {
+      const x = F.stats(u, i, o);
+      return `<tr class="${i === st.lv ? 'sel' : ''}"><td>${i + 1}</td><td>${F.money(l.cost)}</td>
+        <td class="${cls('dmg')}">${F.num(x.dmg, 2)}</td><td class="${cls('cd')}">${F.cd(x.cd)}</td><td class="${cls('rng')}">${F.num(x.rng, 1)}</td>
+        <td>${F.num(x.dps)}</td><td>${F.num(x.total)}</td><td>${F.esc(l.type || '')}</td></tr>`;
+    }).join('');
+    const table = `<div class="tscroll"><table class="up"><thead><tr><th>Lv</th><th>Cost</th><th>Damage</th><th>Cooldown</th><th>Range</th><th>DPS / Unit</th><th>Total DPS</th><th>Type</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+    const texts = ['passive', 'ability', 'notes'].filter((k) => u[k]).map((k) => `<div class="textbox"><h3>${k[0].toUpperCase() + k.slice(1)}</h3>${F.esc(u[k])}</div>`).join('');
+
+    el.innerHTML = `<div class="unit-view">${left}<div class="panel">${tiles}${opts}</div></div>${table}${texts}`;
+
+    $('shiny').onclick = () => { st.shiny = !st.shiny; drawUnit(); };
+    $('lvls').onclick = (e) => { const c = e.target.closest('[data-lv]'); if (c) { st.lv = +c.dataset.lv; drawUnit(); } };
+    $('ench').onchange = (e) => { st.enchant = e.target.value; if (!F.enchant[st.enchant].boss) st.vsBoss = false; drawUnit(); };
+    $('dmgB').onchange = (e) => { st.dmgB = e.target.value; drawUnit(); };
+    $('cdB').onchange = (e) => { st.cdB = e.target.value; drawUnit(); };
+    if ($('cDmg')) $('cDmg').onchange = (e) => { st.customDmg = e.target.value; drawUnit(); };
+    if ($('cCd')) $('cCd').onchange = (e) => { st.customCd = e.target.value; drawUnit(); };
+    el.querySelectorAll('[data-boss]').forEach((c) => (c.onclick = () => { st.vsBoss = c.dataset.boss === '1'; drawUnit(); }));
+  }
+
+  /* ---------------- team builder ---------------- */
+  let team = [null, null, null, null, null];
+  try { const t = JSON.parse(localStorage.getItem('fntd_team') || 'null'); if (Array.isArray(t) && t.length === 5) team = t.map((m) => (m && F.byId[m.id] ? m : null)); } catch (e) {}
+  let pickSlot = null;
+  const saveTeam = () => { try { localStorage.setItem('fntd_team', JSON.stringify(team)); } catch (e) {} };
+
+  function renderTeam() {
+    const calc = F.teamCalc(team);
+    const rowOf = (m) => calc.rows.find((r) => r.m === m);
+    $('slots').innerHTML = team.map((m, i) => {
+      if (!m) return `<div class="slot"><button class="add" data-add="${i}" title="Add a unit">+</button><span class="muted jua">Slot ${i + 1}</span></div>`;
+      const u = F.byId[m.id]; const r = rowOf(m);
+      const boostTxt = r && (r.boost.dmg !== 1 || r.boost.cd !== 1)
+        ? `<span class="pill boost" title="${[r.boost.from.dmg && 'Damage from ' + r.boost.from.dmg, r.boost.from.cd && 'Speed from ' + r.boost.from.cd].filter(Boolean).join(', ')}">Boosted</span>` : '';
+      return `<div class="slot filled"><button class="x" data-rm="${i}" title="Remove">×</button>
+        ${F.card(u, { size: 84 })}<div class="ucard-name">${F.esc(u.name)}</div>
+        <div class="sdps">${r && r.s ? F.num(r.s.total) + ' DPS' : '<span class="muted">No stats yet</span>'}</div>${boostTxt}
+        <select data-ench="${i}">${F.game.enchants.map((e) => `<option value="${e.id}" ${e.id === m.enchant ? 'selected' : ''}>${F.esc(e.name)}</option>`).join('')}</select>
+        <label class="mini-shiny"><input type="checkbox" data-sh="${i}" ${m.shiny ? 'checked' : ''}> Shiny</label></div>`;
+    }).join('');
+    const placed = calc.rows.reduce((a, r) => a + (r.s ? r.s.placements : 0), 0);
+    $('ttotal').innerHTML = `<div class="tile hi"><div class="k">Total team DPS</div><div class="v">${F.num(calc.total)}</div></div>
+      <div class="tile"><div class="k">Units placed</div><div class="v">${placed}</div></div>
+      <div class="tile"><div class="k">Cost to max everything</div><div class="v" style="color:#ffe27a">${F.money(calc.cost)}</div></div>`;
+    $('tsugg').innerHTML = suggestions(calc).map((s) => `<div class="sg ${s.k}"><span class="ic">${s.k === 'good' ? '✅' : s.k === 'warn' ? '⚠️' : '💡'}</span><span>${s.t}</span></div>`).join('');
+  }
+
+  const totalOf = (t) => F.teamCalc(t).total;
+  function bestSwap(t, idx) {
+    const inTeam = new Set(t.filter(Boolean).map((m) => m.id));
+    let best = null;
+    F.units.forEach((u) => {
+      if (!F.hasStats(u) || inTeam.has(u.id)) return;
+      const t2 = t.slice(); t2[idx] = { id: u.id, enchant: t[idx] ? t[idx].enchant : 'none', shiny: false };
+      const v = totalOf(t2);
+      if (!best || v > best.v) best = { u, v };
+    });
+    return best;
+  }
+  function suggestions(calc) {
+    const out = []; const cur = calc.total; const b = (s) => `<b>${F.esc(s)}</b>`;
+    const filled = team.map((m, i) => (m ? i : -1)).filter((i) => i >= 0);
+    if (!filled.length) return [{ k: 'info', t: 'Add units to the slots above to see your team DPS and tips.' }];
+
+    team.forEach((m) => { if (m && !F.hasStats(F.byId[m.id])) out.push({ k: 'info', t: `${b(F.byId[m.id].name)} doesn't have stats in the guide yet, so it isn't counted.` }); });
+
+    const empty = team.findIndex((m) => !m);
+    if (empty >= 0) {
+      const s = bestSwap(team, empty);
+      if (s) out.push({ k: 'info', t: `You have an empty slot. ${b(s.u.name)} would add the most: +${F.num(s.v - cur)} team DPS.` });
+    }
+    // boosters on the team: worth the slot?
+    filled.forEach((i) => {
+      const u = F.byId[team[i].id]; if (!F.isBooster(u) || !F.hasStats(u)) return;
+      const s = bestSwap(team, i); if (!s) return;
+      if (s.v > cur) out.push({ k: 'warn', t: `${b(u.name)} isn't worth the slot on this team. Swapping it for ${b(s.u.name)} gives +${F.num(s.v - cur)} team DPS.` });
+      else out.push({ k: 'good', t: `${b(u.name)} is worth it here: your team does ${F.num(cur - s.v)} more DPS than with the best damage unit in that slot (${F.esc(s.u.name)}).` });
+    });
+    // no booster? try each one
+    if (!filled.some((i) => F.isBooster(F.byId[team[i].id])) && boosters.length) {
+      let best = null;
+      boosters.forEach((bu) => team.forEach((m, i) => {
+        const t2 = team.slice(); t2[i] = { id: bu.id, enchant: 'none', shiny: false };
+        if (team.some((x) => x && x.id === bu.id)) return;
+        const v = totalOf(t2); if (!best || v > best.v) best = { bu, i, v };
+      }));
+      if (best && best.v > cur) out.push({ k: 'info', t: `Try ${b(best.bu.name)} ${team[best.i] ? 'instead of ' + b(F.byId[team[best.i].id].name) : 'in the empty slot'}: +${F.num(best.v - cur)} team DPS from its boost.` });
+    }
+    // weakest damage unit
+    const dmgRows = calc.rows.filter((r) => r.s && !F.isBooster(r.u));
+    if (dmgRows.length && empty < 0) {
+      const weak = dmgRows.reduce((a, r) => (r.s.total < a.s.total ? r : a));
+      const i = team.indexOf(weak.m); const s = bestSwap(team, i);
+      if (s && s.v > cur && !F.isBooster(s.u)) out.push({ k: 'info', t: `${b(weak.u.name)} is your weakest damage unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} team DPS.` });
+    }
+    // coverage
+    const typesIn = calc.rows.filter((r) => r.s).map((r) => (r.s.type || '').toLowerCase());
+    if (typesIn.length >= 2 && !typesIn.some((t) => t && t !== 'single'))
+      out.push({ k: 'warn', t: 'Your team is all single target. Add an AOE or Splash unit to handle groups of enemies.' });
+    if (typesIn.length >= 3 && !typesIn.includes('single') && F.units.some((u) => F.typeOf(u).toLowerCase() === 'single'))
+      out.push({ k: 'info', t: 'No single-target units. A strong single-target unit helps a lot against bosses.' });
+    if (!out.length) out.push({ k: 'good', t: 'This team looks solid. No better swaps found with the units in the guide.' });
+    return out;
+  }
+
+  $('slots').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-add]'), r = e.target.closest('[data-rm]');
+    if (a) { pickSlot = +a.dataset.add; $('picker').hidden = false; $('pq').value = ''; drawPicker(); $('pq').focus(); }
+    if (r) { team[+r.dataset.rm] = null; saveTeam(); renderTeam(); }
+  });
+  $('slots').addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.ench != null) team[+t.dataset.ench].enchant = t.value;
+    if (t.dataset.sh != null) team[+t.dataset.sh].shiny = t.checked;
+    saveTeam(); renderTeam();
+  });
+  function drawPicker() {
+    const inTeam = new Set(team.filter(Boolean).map((m) => m.id));
+    const list = ($('pq').value.trim() ? F.search($('pq').value) : sorted).filter((u) => !inTeam.has(u.id));
+    $('pgrid').innerHTML = list.map((u) => `<div data-pick="${u.id}" style="cursor:pointer">${F.card(u, { size: 84, name: true, link: false })}</div>`).join('');
+  }
+  $('pq').addEventListener('input', drawPicker);
+  $('pq').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const f = $('pgrid').querySelector('[data-pick]'); if (f) f.click(); } });
+  $('pclose').onclick = () => ($('picker').hidden = true);
+  $('pgrid').addEventListener('click', (e) => {
+    const p = e.target.closest('[data-pick]'); if (!p || pickSlot == null) return;
+    team[pickSlot] = { id: p.dataset.pick, enchant: 'none', shiny: false };
+    $('picker').hidden = true; saveTeam(); renderTeam();
+  });
+
+  /* ---------------- start ---------------- */
+  const open = F.takeOpenRequest();
+  if (open && F.byId[open]) show(open);
+  else {
+    const first = F.units.find((u) => F.hasStats(u)) || F.units[0];
+    show(first.id);
+  }
+  F.reportHeight();
+})();

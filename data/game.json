@@ -1,0 +1,165 @@
+{
+ "machineUrl": "https://unofficialfntduserguide.com/unit-machine",
+ "siteName": "unofficialfntduserguide.com",
+ "shinyBonus": 0.1,
+ "stages": [
+  "Starter",
+  "Midgame",
+  "Endgame"
+ ],
+ "types": [
+  "Single",
+  "AOE",
+  "Splash",
+  "Cone",
+  "Line"
+ ],
+ "rarities": [
+  {
+   "id": "Uncommon",
+   "from": "#75fbcc",
+   "to": "#7bfb4f"
+  },
+  {
+   "id": "Rare",
+   "from": "#6aa2f6",
+   "to": "#243b9c"
+  },
+  {
+   "id": "Epic",
+   "from": "#e848f5",
+   "to": "#7d169a"
+  },
+  {
+   "id": "Mythic",
+   "from": "#f4bb47",
+   "to": "#fffe54"
+  },
+  {
+   "id": "Secret",
+   "from": "#ed772f",
+   "to": "#ea3627"
+  },
+  {
+   "id": "Nightmare",
+   "from": "#6a45c8",
+   "to": "#2a1f55"
+  }
+ ],
+ "enchants": [
+  {
+   "id": "none",
+   "name": "No Enchant"
+  },
+  {
+   "id": "range1",
+   "name": "Range I",
+   "rng": 1.1
+  },
+  {
+   "id": "range2",
+   "name": "Range II",
+   "rng": 1.2
+  },
+  {
+   "id": "range3",
+   "name": "Range III",
+   "rng": 1.3
+  },
+  {
+   "id": "damage1",
+   "name": "Damage I",
+   "dmg": 1.1
+  },
+  {
+   "id": "damage2",
+   "name": "Damage II",
+   "dmg": 1.2
+  },
+  {
+   "id": "damage3",
+   "name": "Damage III",
+   "dmg": 1.3
+  },
+  {
+   "id": "speed1",
+   "name": "Speed I",
+   "cd": 0.9
+  },
+  {
+   "id": "speed2",
+   "name": "Speed II",
+   "cd": 0.8
+  },
+  {
+   "id": "speed3",
+   "name": "Speed III",
+   "cd": 0.7
+  },
+  {
+   "id": "withered",
+   "name": "Withered",
+   "dmg": 1.25,
+   "rng": 1.25,
+   "cd": 0.75
+  },
+  {
+   "id": "bosskiller",
+   "name": "Boss Killer",
+   "dmg": 1.2,
+   "rng": 1.2,
+   "cd": 0.8,
+   "boss": 2
+  },
+  {
+   "id": "puppet",
+   "name": "Puppet's Nightmare",
+   "dmg": 1.5,
+   "rng": 1.5
+  },
+  {
+   "id": "shadow",
+   "name": "Shadow",
+   "dmg": 2,
+   "rng": 1.25
+  }
+ ],
+ "tiers": [
+  {
+   "id": "OP",
+   "from": "#ff5fd2",
+   "to": "#ff2e7a",
+   "desc": "The best at what they do. Starter or endgame, your team needs one."
+  },
+  {
+   "id": "S",
+   "from": "#b06bff",
+   "to": "#6a3cff",
+   "desc": "Meta picks. You can never go wrong running these."
+  },
+  {
+   "id": "A",
+   "from": "#5aa9ff",
+   "to": "#2f5bff",
+   "desc": "A step behind S, but still really strong choices."
+  },
+  {
+   "id": "B",
+   "from": "#3fe0d0",
+   "to": "#1a9fb0",
+   "desc": "Above average. Fine to run, just not the best."
+  },
+  {
+   "id": "C",
+   "from": "#b8f55a",
+   "to": "#5cc93a",
+   "desc": "Average. Not great, but still usable."
+  },
+  {
+   "id": "F",
+   "from": "#ff9a4a",
+   "to": "#e8452f",
+   "desc": "Unusable. Avoid these."
+  }
+ ]
+}

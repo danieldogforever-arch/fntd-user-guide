@@ -1,0 +1,283 @@
+{
+ "units": [
+  {
+   "id": "baker-toy-chica",
+   "name": "Baker Toy Chica",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "balloon-boy",
+   "name": "Balloon Boy",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "blighted-endo-freddy",
+   "name": "Blighted Endo Freddy",
+   "rarity": "Nightmare",
+   "category": null,
+   "booster": false,
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 20000,
+     "dmg": 15,
+     "cd": 0.05,
+     "rng": 10,
+     "type": "AOE"
+    },
+    {
+     "cost": 30000,
+     "dmg": 20,
+     "cd": 0.05,
+     "rng": 15,
+     "type": "AOE"
+    },
+    {
+     "cost": 40000,
+     "dmg": 30,
+     "cd": 0.05,
+     "rng": 20,
+     "type": "AOE"
+    },
+    {
+     "cost": 50000,
+     "dmg": 40,
+     "cd": 0.05,
+     "rng": 25,
+     "type": "AOE"
+    }
+   ],
+   "passive": ""
+  },
+  {
+   "id": "bonnie",
+   "name": "Bonnie",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "chica",
+   "name": "Chica",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "endo-02",
+   "name": "Endo 02",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "endo",
+   "name": "Endo",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "foxy",
+   "name": "Foxy",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "freddy",
+   "name": "Freddy",
+   "rarity": "Uncommon",
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "golden-freddy",
+   "name": "Golden Freddy",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "mangle",
+   "name": "Mangle",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "marionettes-puppeteer",
+   "name": "Marionette's Puppeteer",
+   "rarity": "Nightmare",
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "pirate-withered-foxy",
+   "name": "Pirate Withered Foxy",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "plane-boy",
+   "name": "Plane Boy",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "puppet",
+   "name": "Puppet",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "rockin-bonnie",
+   "name": "Rockin Bonnie",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "shadow-freddy",
+   "name": "Shadow Freddy",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "toy-bonnie",
+   "name": "Toy Bonnie",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "toy-chica",
+   "name": "Toy Chica",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "toy-freddy",
+   "name": "Toy Freddy",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "withered-bonnie",
+   "name": "Withered Bonnie",
+   "rarity": null,
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "withered-chica",
+   "name": "Withered Chica",
+   "rarity": "Rare",
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "withered-foxy",
+   "name": "Withered Foxy",
+   "rarity": "Epic",
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "withered-freddy",
+   "name": "Withered Freddy",
+   "rarity": "Mythic",
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  },
+  {
+   "id": "withered-golden-freddy",
+   "name": "Withered Golden Freddy",
+   "rarity": "Secret",
+   "category": null,
+   "booster": false,
+   "maxPlacements": null,
+   "levels": [],
+   "passive": ""
+  }
+ ]
+}

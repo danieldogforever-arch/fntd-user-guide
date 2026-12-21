@@ -1,0 +1,110 @@
+{
+ "tierlists": [
+  {
+   "id": "overall",
+   "title": "Overall Tier List",
+   "subtitle": "FNTD Legacy",
+   "tiers": {
+    "OP": [
+     "blighted-endo-freddy",
+     "marionettes-puppeteer"
+    ],
+    "S": [
+     "withered-golden-freddy",
+     "shadow-freddy",
+     "pirate-withered-foxy"
+    ],
+    "A": [
+     "withered-freddy",
+     "golden-freddy",
+     "rockin-bonnie",
+     "baker-toy-chica"
+    ],
+    "B": [
+     "withered-foxy",
+     "withered-bonnie",
+     "mangle",
+     "puppet",
+     "plane-boy",
+     "endo-02"
+    ],
+    "C": [
+     "withered-chica",
+     "toy-freddy",
+     "toy-bonnie",
+     "toy-chica",
+     "balloon-boy",
+     "endo"
+    ],
+    "F": [
+     "freddy",
+     "bonnie",
+     "chica",
+     "foxy"
+    ]
+   }
+  }
+ ],
+ "charts": [
+  {
+   "id": "starter",
+   "title": "Top Starters",
+   "subtitle": "Best early units",
+   "units": [
+    "freddy",
+    "bonnie",
+    "chica",
+    "foxy",
+    "toy-freddy",
+    "toy-bonnie",
+    "toy-chica",
+    "balloon-boy"
+   ]
+  },
+  {
+   "id": "midgame",
+   "title": "Top Midgame",
+   "subtitle": "Best mid-game units",
+   "units": [
+    "withered-freddy",
+    "golden-freddy",
+    "rockin-bonnie",
+    "baker-toy-chica",
+    "withered-foxy",
+    "withered-bonnie",
+    "mangle",
+    "puppet"
+   ]
+  },
+  {
+   "id": "endgame",
+   "title": "Top Endgame",
+   "subtitle": "Best late-game units",
+   "units": [
+    "blighted-endo-freddy",
+    "marionettes-puppeteer",
+    "withered-golden-freddy",
+    "shadow-freddy",
+    "pirate-withered-foxy",
+    "withered-freddy",
+    "golden-freddy",
+    "rockin-bonnie"
+   ]
+  },
+  {
+   "id": "overall",
+   "title": "Top Overall",
+   "subtitle": "Best units in the game",
+   "units": [
+    "blighted-endo-freddy",
+    "marionettes-puppeteer",
+    "withered-golden-freddy",
+    "shadow-freddy",
+    "pirate-withered-foxy",
+    "withered-freddy",
+    "golden-freddy",
+    "rockin-bonnie"
+   ]
+  }
+ ]
+}
