@@ -1,0 +1,64 @@
+<style>
+.legacy-row {
+  --buttons-per-row: 3;
+  --button-gap: 25px;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: var(--button-gap); padding: 20px; max-width: 1200px; margin: auto; box-sizing: border-box;
+}
+.legacy-row .button-wrapper {
+  width: calc((100% - (var(--buttons-per-row) - 1) * var(--button-gap)) / var(--buttons-per-row));
+  max-width: 340px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  box-sizing: border-box; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.legacy-row .button-description { font-size: 16px; text-align: center; user-select: text; -webkit-user-select: text; margin: 0; }
+.legacy-row .image-button {
+  display: block; cursor: pointer; border-radius: 15px; border: 2px solid white; overflow: hidden; width: 100%; box-sizing: border-box;
+  will-change: transform, box-shadow;
+  transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.legacy-row .image-button img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; user-drag: none; }
+@media (min-width: 600px) and (max-width: 899px) { .legacy-row { --buttons-per-row: 2; } }
+@media (max-width: 599px) { .legacy-row { --buttons-per-row: 1; } }
+@media (hover: hover) and (pointer: fine) {
+  .legacy-row .image-button:hover { box-shadow: 0 0 15px 3px rgba(255, 255, 255, 0.95); transform: translateY(-4px); }
+}
+.legacy-row .image-button:active, .legacy-row .image-button.button-pressed {
+  transform: scale(0.92); box-shadow: 0 0 15px 3px rgba(255, 255, 255, 0.95); transition-duration: 0.1s;
+}
+</style>
+
+<div class="legacy-row">
+  <div class="button-wrapper">
+    <a href="https://www.unofficialfntduserguide.com/legacy-unit-machine" class="image-button" draggable="false">
+      <img src="https://danieldogforever-arch.github.io/fntd-user-guide/images/buttons/unit-machine.png" alt="Unit Machine" draggable="false">
+    </a>
+    <p class="button-description">Look up any unit's damage, cooldown, range and DPS, test enchants and boosts, or build your team!</p>
+  </div>
+  <div class="button-wrapper">
+    <a href="https://www.unofficialfntduserguide.com/legacy-tier-lists" class="image-button" draggable="false">
+      <img src="https://danieldogforever-arch.github.io/fntd-user-guide/images/buttons/tier-lists.png" alt="Tier Lists" draggable="false">
+    </a>
+    <p class="button-description">See where every unit ranks, plus the best starter, midgame and endgame picks!</p>
+  </div>
+  <div class="button-wrapper">
+    <a href="https://www.unofficialfntduserguide.com/legacy-dps-leaderboard" class="image-button" draggable="false">
+      <img src="https://danieldogforever-arch.github.io/fntd-user-guide/images/buttons/dps-leaderboard.png" alt="DPS Leaderboard" draggable="false">
+    </a>
+    <p class="button-description">Find out which units hit the hardest, ranked by total DPS or DPS per placement!</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var rows = document.querySelectorAll('.legacy-row');
+  rows.forEach(function (container) {
+    container.addEventListener('touchstart', function (e) {
+      var button = e.target.closest('.image-button');
+      if (button) button.classList.add('button-pressed');
+    }, { passive: true });
+    var end = function () { container.querySelectorAll('.button-pressed').forEach(function (b) { b.classList.remove('button-pressed'); }); };
+    container.addEventListener('touchend', end);
+    container.addEventListener('touchcancel', end);
+  });
+})();
+</script>
