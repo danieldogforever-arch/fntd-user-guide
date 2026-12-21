@@ -17,7 +17,9 @@ body {
   background: #05040a url('../images/background.jpg') center top / 900px auto repeat;
   -webkit-font-smoothing: antialiased;
 }
-body.framed { background-attachment: scroll; }
+body.framed { background-attachment: scroll; padding: 4px; }
+body.framed .wrap { border: 3px solid #fff; border-radius: 26px; max-width: none; padding-top: 22px; }
+@media (max-width: 560px) { body.framed { padding: 2px; } body.framed .wrap { border-radius: 18px; } }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 14px 40px; }
 h1, h2, h3, .jua { font-family: 'Jua', sans-serif; font-weight: 400; letter-spacing: .3px; }
 a { color: inherit; }
