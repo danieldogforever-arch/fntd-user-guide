@@ -24,11 +24,11 @@
     const rows = F.game.tiers.map((tier) => {
       const ids = (t.tiers[tier.id] || []).filter((id) => F.byId[id]);
       let size = sizeFor(ids.length); if (mobile) size = Math.round(size * 0.72);
-      const units = ids.length ? ids.map((id) => F.card(F.byId[id], { size, plain: true })).join('') : '<span class="tier-empty">—</span>';
-      return `<div class="tier"><div class="tier-label" style="--tg:linear-gradient(160deg,${tier.from},${tier.to})"><span>${tier.id}</span></div>
+      const units = ids.length ? ids.map((id) => F.card(F.byId[id], { size })).join('') : '<span class="tier-empty">—</span>';
+      return `<div class="tier"><div class="tier-label"><span style="color:${tier.from}">${tier.id}</span></div>
         <div class="tier-units">${units}</div></div>`;
     }).join('');
-    const legend = F.game.tiers.map((tier) => `<div><b style="--tg:linear-gradient(160deg,${tier.from},${tier.to})">${tier.id}</b><span>${F.esc(tier.desc)}</span></div>`).join('');
+    const legend = F.game.tiers.map((tier) => `<div><b style="color:${tier.from};border-color:${tier.from}">${tier.id}</b><span>${F.esc(tier.desc)}</span></div>`).join('');
     return `<div class="capture" id="cap">${F.brandHeader(t.title, t.subtitle)}${rows}</div>
       <div class="save-row"><button class="btn primary" id="save">Save as image</button></div>
       <div class="panel legend" style="margin-top:14px"><h3 style="margin:0">What the tiers mean</h3>${legend}</div>`;

@@ -80,13 +80,13 @@ a.ucard-wrap:hover .ucard { transform: translateY(-2px) scale(1.04); }
 .tier { display: flex; border: 2px solid #fff; border-radius: 16px; overflow: hidden; margin-bottom: 10px; background: rgba(8,6,16,.7); }
 .tier:last-child { margin-bottom: 0; }
 .tier-label { width: 96px; flex: none; display: flex; align-items: center; justify-content: center;
-  background: var(--tg); border-right: 2px solid #fff; }
-.tier-label span { font-family: 'Jua'; font-size: 44px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  background: transparent; border-right: 2px solid #fff; }
+.tier-label span { font-family: 'Jua'; font-size: 46px; text-shadow: 0 3px 0 rgba(0,0,0,.6); }
 .tier-units { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; align-content: center; min-height: 92px; }
 .tier-empty { color: var(--dim); font-family: 'Jua'; align-self: center; }
 .legend { margin-top: 14px; display: grid; gap: 8px; }
 .legend div { display: flex; gap: 10px; align-items: center; }
-.legend b { font-family: 'Jua'; font-weight: 400; width: 40px; text-align: center; border-radius: 8px; padding: 2px 0; background: var(--tg); }
+.legend b { font-family: 'Jua'; font-weight: 400; width: 40px; flex: none; text-align: center; border-radius: 8px; padding: 1px 0; border: 2px solid; }
 
 /* chart */
 .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
