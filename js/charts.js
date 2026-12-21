@@ -24,7 +24,7 @@
     const rows = F.game.tiers.map((tier) => {
       const ids = (t.tiers[tier.id] || []).filter((id) => F.byId[id]);
       let size = sizeFor(ids.length); if (mobile) size = Math.round(size * 0.72);
-      const units = ids.length ? ids.map((id) => F.card(F.byId[id], { size })).join('') : '<span class="tier-empty">—</span>';
+      const units = ids.length ? ids.map((id) => F.card(F.byId[id], { size, plain: true })).join('') : '<span class="tier-empty">—</span>';
       return `<div class="tier"><div class="tier-label" style="--tg:linear-gradient(160deg,${tier.from},${tier.to})"><span>${tier.id}</span></div>
         <div class="tier-units">${units}</div></div>`;
     }).join('');
@@ -39,7 +39,7 @@
       const u = F.byId[id]; if (!u) return '';
       const s = F.stats(u);
       const type = F.typeOf(u);
-      const pills = `${type ? `<span class="pill type">${F.esc(type)}</span>` : ''}${F.isBooster(u) ? '<span class="pill boost">Booster</span>' : ''}`;
+      const corner = [type ? `<span class="pill type">${F.esc(type)}</span>` : '', F.isBooster(u) ? '<span class="pill boost">Booster</span>' : ''].join('');
       const body = s
         ? `<div class="cstats">
             <div class="cstat big">Total DPS<b>${F.num(s.total)}</b></div>
@@ -48,12 +48,12 @@
             <div class="cstat">Damage<b>${F.num(s.dmg, 2)}</b></div>
             <div class="cstat">Cooldown<b>${F.cd(s.cd)}</b></div>
             <div class="cstat">Range<b>${F.num(s.rng, 1)}</b></div>
-          </div><span class="pill cost">Place ${F.money(F.placeCost(u))}</span>`
+          </div>`
         : `<div class="nostats">Stats coming soon</div>`;
       return `<div class="centry"><span class="rank r${i + 1}">#${i + 1}</span>
-        ${F.card(u, { size: 108 })}
-        <div class="cinfo"><div class="cname"><a ${F.linkAttrs(u.id)}>${F.esc(u.name)}</a></div>
-          <div class="row" style="gap:5px">${pills}</div>${body}</div></div>`;
+        ${corner ? `<div class="corner">${corner}</div>` : ''}
+        <div class="cpic">${F.card(u, { size: 108 })}${F.hasStats(u) ? `<span class="pill cost">${F.money(F.placeCost(u))}</span>` : ''}</div>
+        <div class="cinfo"><div class="cname"><a ${F.linkAttrs(u.id)}>${F.esc(u.name)}</a></div>${body}</div></div>`;
     }).join('');
     return `<div class="capture" id="cap">${F.brandHeader(c.title, (c.subtitle ? c.subtitle + ' · ' : '') + 'Stats at max level')}
       <div class="chart-grid">${items}</div></div>

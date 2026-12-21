@@ -98,6 +98,9 @@ a.ucard-wrap:hover .ucard { transform: translateY(-2px) scale(1.04); }
 .rank.r2 { background: linear-gradient(135deg,#ffffff,#c9cbe0); }
 .rank.r3 { background: linear-gradient(135deg,#ffd2a8,#e08a4a); }
 .cinfo { flex: 1; min-width: 0; }
+.cpic { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; }
+.corner { position: absolute; top: 10px; right: 10px; display: flex; gap: 5px; }
+.cname { padding-right: 70px; }
 .cname { font-family: 'Jua'; font-size: 20px; line-height: 1.1; margin-bottom: 4px; }
 .cname a { text-decoration: none; }
 .cstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px; margin: 6px 0; }

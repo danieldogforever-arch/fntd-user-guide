@@ -99,8 +99,12 @@
   /* Unit card (rarity border + image). opts: {size, name, link, shiny} */
   F.card = function (u, opts = {}) {
     const size = opts.size || 72;
-    const inner = `<div class="ucard" style="--g:${F.grad(u)};--glow:${F.glow(u)};width:${size}px;height:${size}px">
-      <div class="ucard-in" style="background:radial-gradient(circle at 50% 65%, ${F.rgba(F.glow(u),0.3)} 0%, #07060c 72%)"><img src="${F.img(u)}" alt="${F.esc(u.name)}" loading="lazy" crossorigin="anonymous"></div></div>`;
+    const r = F.rarity[u.rarity] || { from: '#ffffff', to: '#9a9ab0' };
+    const frame = opts.plain
+      ? `background:transparent;padding:0;border:3px solid;border-color:${r.from} ${r.to} ${r.to} ${r.from}`
+      : `--g:${F.grad(u)}`;
+    const inner = `<div class="ucard" style="${frame};width:${size}px;height:${size}px">
+      <div class="ucard-in" style="background:${opts.plain ? 'transparent' : `radial-gradient(circle at 50% 65%, ${F.rgba(F.glow(u),0.3)} 0%, #07060c 72%)`}"><img src="${F.img(u)}" alt="${F.esc(u.name)}" loading="lazy" crossorigin="anonymous"></div></div>`;
     const name = opts.name ? `<div class="ucard-name">${F.esc(u.name)}</div>` : '';
     if (opts.link === false) return `<div class="ucard-wrap" title="${F.esc(u.name)}">${inner}${name}</div>`;
     return `<a class="ucard-wrap" ${F.linkAttrs(u.id)} title="${F.esc(u.name)}">${inner}${name}</a>`;
