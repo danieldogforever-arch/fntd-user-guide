@@ -223,11 +223,17 @@
   const totalOf = (t) => F.teamCalc(t).total;
   // AOE units are kept for crowd control, so we never suggest swapping them out
   const isAoe = (u) => (F.game.aoeTypes || []).map((t) => t.toLowerCase()).includes(F.typeOf(u).toLowerCase()) && !F.isSupport(u);
-  function bestSwap(t, idx) {
+  // Every team needs a starter: the only starter on a team can only be swapped for another starter
+  const isStarter = (u) => u && u.category === 'Starter';
+  const starterCount = (t) => t.filter((m) => m && isStarter(F.byId[m.id])).length;
+  const lockedStarter = (t, idx) => t[idx] && isStarter(F.byId[t[idx].id]) && starterCount(t) === 1;
+  function bestSwap(t, idx, onlyStarters) {
     const inTeam = new Set(t.filter(Boolean).map((m) => m.id));
+    const needStarter = onlyStarters || lockedStarter(t, idx);
     let best = null;
     F.units.forEach((u) => {
       if (!F.hasStats(u) || inTeam.has(u.id)) return;
+      if (needStarter && !isStarter(u)) return;
       const t2 = t.slice(); t2[idx] = { id: u.id, enchant: t[idx] ? t[idx].enchant : 'none', shiny: false };
       const v = totalOf(t2);
       if (!best || v > best.v) best = { u, v };
@@ -242,9 +248,14 @@
     team.forEach((m) => { if (m && !F.hasStats(F.byId[m.id])) out.push({ k: 'info', t: `${b(F.byId[m.id].name)} doesn't have stats in the guide yet, so it isn't counted.` }); });
 
     const empty = team.findIndex((m) => !m);
+    const noStarter = starterCount(team) === 0;
     if (empty >= 0) {
-      const s = bestSwap(team, empty);
-      if (s) out.push({ k: 'info', t: `You have an empty slot. ${b(s.u.name)} would add the most: +${F.num(s.v - cur)} team DPS.` });
+      const s = bestSwap(team, empty, noStarter);
+      if (s) out.push({ k: noStarter ? 'warn' : 'info', t: noStarter
+        ? `Your team has no starter unit. Every team needs one to get going. ${b(s.u.name)} is the best starter for your empty slot (+${F.num(s.v - cur)} team DPS).`
+        : `You have an empty slot. ${b(s.u.name)} would add the most: +${F.num(s.v - cur)} team DPS.` });
+    } else if (noStarter) {
+      out.push({ k: 'warn', t: 'Your team has no starter unit. Every team needs one to get going, so swap one in.' });
     }
     // boosters on the team: worth the slot?
     filled.forEach((i) => {
@@ -258,7 +269,7 @@
     if (!filled.some((i) => F.isBooster(F.byId[team[i].id])) && boosters.length) {
       let best = null;
       boosters.forEach((bu) => team.forEach((m, i) => {
-        if (m && isAoe(F.byId[m.id])) return;
+        if (m ? isAoe(F.byId[m.id]) || lockedStarter(team, i) : noStarter) return;
         const t2 = team.slice(); t2[i] = { id: bu.id, enchant: 'none', shiny: false };
         if (team.some((x) => x && x.id === bu.id)) return;
         const v = totalOf(t2); if (!best || v > best.v) best = { bu, i, v };
@@ -270,7 +281,9 @@
     if (dmgRows.length && empty < 0) {
       const weak = dmgRows.reduce((a, r) => (r.s.total < a.s.total ? r : a));
       const i = team.indexOf(weak.m); const s = bestSwap(team, i);
-      if (s && s.v > cur && !F.isBooster(s.u)) out.push({ k: 'info', t: `${b(weak.u.name)} is your weakest single-target unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} team DPS.` });
+      if (s && s.v > cur && !F.isBooster(s.u)) out.push({ k: 'info', t: lockedStarter(team, i)
+        ? `${b(weak.u.name)} is your only starter. If you want a stronger one, ${b(s.u.name)} gives +${F.num(s.v - cur)} team DPS.`
+        : `${b(weak.u.name)} is your weakest single-target unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} team DPS.` });
     }
     // coverage
     const aoe = (F.game.aoeTypes || []).map((t) => t.toLowerCase());
