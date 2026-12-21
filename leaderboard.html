@@ -57,7 +57,7 @@
     const missing = pool.filter((u) => !F.hasStats(u)).length;
     const boosters = pool.filter((u) => F.hasStats(u) && F.isBooster(u) && !(F.stats(u).dps > 0)).length;
     $('foot').textContent = [missing ? `${missing} unit${missing > 1 ? 's' : ''} don't have stats in the guide yet.` : '',
-      boosters ? `${boosters} booster${boosters > 1 ? 's' : ''} with no damage are hidden.` : ''].filter(Boolean).join(' ');
+      boosters ? `${boosters} booster${boosters > 1 ? 's' : ''} with no damage ${boosters > 1 ? 'are' : 'is'} hidden.` : ''].filter(Boolean).join(' ');
   }
   draw();
   F.reportHeight();

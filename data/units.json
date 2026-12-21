@@ -3,21 +3,79 @@
   {
    "id": "baker-toy-chica",
    "name": "Baker Toy Chica",
-   "rarity": null,
+   "rarity": "Epic",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 800,
+     "dmg": 30,
+     "cd": 1.0,
+     "rng": 15,
+     "type": "Explosion"
+    },
+    {
+     "cost": 1400,
+     "dmg": 45,
+     "cd": 1.0,
+     "rng": 18,
+     "type": "Explosion"
+    },
+    {
+     "cost": 2000,
+     "dmg": 60,
+     "cd": 1.0,
+     "rng": 22,
+     "type": "Explosion"
+    },
+    {
+     "cost": 2500,
+     "dmg": 75,
+     "cd": 0.8,
+     "rng": 25,
+     "type": "Explosion"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "balloon-boy",
    "name": "Balloon Boy",
-   "rarity": null,
+   "rarity": "Mythic",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 5000,
+     "dmg": 200,
+     "cd": 4.0,
+     "rng": 12,
+     "type": "Explosion"
+    },
+    {
+     "cost": 10000,
+     "dmg": 250,
+     "cd": 3.5,
+     "rng": 15,
+     "type": "Explosion"
+    },
+    {
+     "cost": 15000,
+     "dmg": 300,
+     "cd": 3.0,
+     "rng": 18,
+     "type": "Explosion"
+    },
+    {
+     "cost": 25000,
+     "dmg": 350,
+     "cd": 3.0,
+     "rng": 25,
+     "type": "Explosion"
+    }
+   ],
    "passive": ""
   },
   {
@@ -62,51 +120,200 @@
   {
    "id": "bonnie",
    "name": "Bonnie",
-   "rarity": null,
+   "rarity": "Mythic",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 7500,
+     "dmg": 10,
+     "cd": 0.05,
+     "rng": 18,
+     "type": "Continuous"
+    },
+    {
+     "cost": 15000,
+     "dmg": 15,
+     "cd": 0.05,
+     "rng": 20,
+     "type": "Continuous"
+    },
+    {
+     "cost": 25000,
+     "dmg": 20,
+     "cd": 0.05,
+     "rng": 23,
+     "type": "Continuous"
+    },
+    {
+     "cost": 35000,
+     "dmg": 25,
+     "cd": 0.05,
+     "rng": 26,
+     "type": "Continuous"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "chica",
    "name": "Chica",
-   "rarity": null,
+   "rarity": "Uncommon",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 500,
+     "dmg": 25,
+     "cd": 2.0,
+     "rng": 10,
+     "type": "Explosion"
+    },
+    {
+     "cost": 800,
+     "dmg": 30,
+     "cd": 2.0,
+     "rng": 10,
+     "type": "Explosion"
+    },
+    {
+     "cost": 1200,
+     "dmg": 30,
+     "cd": 2.0,
+     "rng": 12,
+     "type": "Explosion"
+    },
+    {
+     "cost": 1500,
+     "dmg": 30,
+     "cd": 1.5,
+     "rng": 14,
+     "type": "Explosion"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "endo-02",
    "name": "Endo 02",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 4,
+   "levels": [
+    {
+     "cost": 600,
+     "dmg": 30,
+     "cd": 0.3,
+     "rng": 15,
+     "type": "Single"
+    },
+    {
+     "cost": 1200,
+     "dmg": 35,
+     "cd": 0.3,
+     "rng": 18,
+     "type": "Single"
+    },
+    {
+     "cost": 1600,
+     "dmg": 45,
+     "cd": 0.3,
+     "rng": 22,
+     "type": "Single"
+    },
+    {
+     "cost": 2200,
+     "dmg": 60,
+     "cd": 0.3,
+     "rng": 25,
+     "type": "Single"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "endo",
    "name": "Endo",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
-   "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "booster": true,
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 1000,
+     "dmg": 0,
+     "cd": 1.0,
+     "rng": 15,
+     "type": "Single",
+     "buffDmg": 1.06
+    },
+    {
+     "cost": 1700,
+     "dmg": 0,
+     "cd": 1.0,
+     "rng": 15,
+     "type": "Single",
+     "buffDmg": 1.12
+    },
+    {
+     "cost": 2200,
+     "dmg": 0,
+     "cd": 1.0,
+     "rng": 15,
+     "type": "Single",
+     "buffDmg": 1.18
+    },
+    {
+     "cost": 2500,
+     "dmg": 0,
+     "cd": 1.0,
+     "rng": 15,
+     "type": "Single",
+     "buffDmg": 1.24
+    }
+   ],
    "passive": ""
   },
   {
    "id": "foxy",
    "name": "Foxy",
-   "rarity": null,
+   "rarity": "Rare",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 5,
+   "levels": [
+    {
+     "cost": 600,
+     "dmg": 30,
+     "cd": 1.0,
+     "rng": 7,
+     "type": "Melee"
+    },
+    {
+     "cost": 800,
+     "dmg": 40,
+     "cd": 1.0,
+     "rng": 8,
+     "type": "Melee"
+    },
+    {
+     "cost": 1200,
+     "dmg": 50,
+     "cd": 1.0,
+     "rng": 9,
+     "type": "Melee"
+    },
+    {
+     "cost": 2000,
+     "dmg": 50,
+     "cd": 0.75,
+     "rng": 10,
+     "type": "Melee"
+    }
+   ],
    "passive": ""
   },
   {
@@ -115,28 +322,115 @@
    "rarity": "Uncommon",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 8,
+   "levels": [
+    {
+     "cost": 300,
+     "dmg": 20,
+     "cd": 1.0,
+     "rng": 10,
+     "type": "Single"
+    },
+    {
+     "cost": 500,
+     "dmg": 25,
+     "cd": 1.0,
+     "rng": 12,
+     "type": "Single"
+    },
+    {
+     "cost": 750,
+     "dmg": 30,
+     "cd": 1.0,
+     "rng": 14,
+     "type": "Single"
+    },
+    {
+     "cost": 1250,
+     "dmg": 30,
+     "cd": 0.75,
+     "rng": 15,
+     "type": "Single"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "golden-freddy",
    "name": "Golden Freddy",
-   "rarity": null,
+   "rarity": "Mythic",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 4000,
+     "dmg": 125,
+     "cd": 1.5,
+     "rng": 15,
+     "type": "Single"
+    },
+    {
+     "cost": 7000,
+     "dmg": 150,
+     "cd": 1.25,
+     "rng": 18,
+     "type": "Single"
+    },
+    {
+     "cost": 10000,
+     "dmg": 200,
+     "cd": 1.0,
+     "rng": 20,
+     "type": "Single"
+    },
+    {
+     "cost": 15000,
+     "dmg": 250,
+     "cd": 1.0,
+     "rng": 20,
+     "type": "Single"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "mangle",
    "name": "Mangle",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 12500,
+     "dmg": 100,
+     "cd": 1.5,
+     "rng": 15,
+     "type": "Explosion"
+    },
+    {
+     "cost": 30000,
+     "dmg": 150,
+     "cd": 1.25,
+     "rng": 17,
+     "type": "Explosion"
+    },
+    {
+     "cost": 40000,
+     "dmg": 200,
+     "cd": 1.0,
+     "rng": 20,
+     "type": "Explosion"
+    },
+    {
+     "cost": 50000,
+     "dmg": 250,
+     "cd": 0.75,
+     "rng": 20,
+     "type": "Explosion"
+    }
+   ],
    "passive": ""
   },
   {
@@ -145,98 +439,388 @@
    "rarity": "Nightmare",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 5000,
+     "dmg": 300,
+     "cd": 2.0,
+     "rng": 15,
+     "type": "AOE"
+    },
+    {
+     "cost": 7000,
+     "dmg": 450,
+     "cd": 2.0,
+     "rng": 17,
+     "type": "AOE"
+    },
+    {
+     "cost": 10000,
+     "dmg": 650,
+     "cd": 2.0,
+     "rng": 19,
+     "type": "AOE"
+    },
+    {
+     "cost": 15000,
+     "dmg": 800,
+     "cd": 1.5,
+     "rng": 21,
+     "type": "AOE"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "pirate-withered-foxy",
    "name": "Pirate Withered Foxy",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 500,
+     "dmg": 25,
+     "cd": 0.5,
+     "rng": 15,
+     "type": "Single"
+    },
+    {
+     "cost": 800,
+     "dmg": 35,
+     "cd": 0.4,
+     "rng": 18,
+     "type": "Single"
+    },
+    {
+     "cost": 1400,
+     "dmg": 40,
+     "cd": 0.3,
+     "rng": 20,
+     "type": "Single"
+    },
+    {
+     "cost": 2000,
+     "dmg": 50,
+     "cd": 0.3,
+     "rng": 20,
+     "type": "Single"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "plane-boy",
    "name": "Plane Boy",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 25000,
+     "dmg": 35,
+     "cd": 0.05,
+     "rng": 25,
+     "type": "Continuous"
+    },
+    {
+     "cost": 40000,
+     "dmg": 45,
+     "cd": 0.05,
+     "rng": 30,
+     "type": "Continuous"
+    },
+    {
+     "cost": 70000,
+     "dmg": 60,
+     "cd": 0.05,
+     "rng": 35,
+     "type": "Continuous"
+    },
+    {
+     "cost": 100000,
+     "dmg": 65,
+     "cd": 0.05,
+     "rng": 40,
+     "type": "Continuous"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "puppet",
    "name": "Puppet",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 10000,
+     "dmg": 750,
+     "cd": 10.0,
+     "rng": 30,
+     "type": "Single"
+    },
+    {
+     "cost": 15000,
+     "dmg": 1000,
+     "cd": 9.0,
+     "rng": 35,
+     "type": "Single"
+    },
+    {
+     "cost": 20000,
+     "dmg": 1250,
+     "cd": 8.0,
+     "rng": 40,
+     "type": "Single"
+    },
+    {
+     "cost": 25000,
+     "dmg": 1500,
+     "cd": 7.0,
+     "rng": 45,
+     "type": "Single"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "rockin-bonnie",
    "name": "Rockin Bonnie",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 5,
+   "levels": [
+    {
+     "cost": 500,
+     "dmg": 5,
+     "cd": 0.75,
+     "rng": 15,
+     "type": "AOE"
+    },
+    {
+     "cost": 800,
+     "dmg": 7,
+     "cd": 0.75,
+     "rng": 18,
+     "type": "AOE"
+    },
+    {
+     "cost": 1200,
+     "dmg": 10,
+     "cd": 0.75,
+     "rng": 20,
+     "type": "AOE"
+    },
+    {
+     "cost": 1600,
+     "dmg": 14,
+     "cd": 0.75,
+     "rng": 20,
+     "type": "AOE"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "shadow-freddy",
    "name": "Shadow Freddy",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 15000,
+     "dmg": 10,
+     "cd": 0.05,
+     "rng": 12,
+     "type": "AOE"
+    },
+    {
+     "cost": 25000,
+     "dmg": 12,
+     "cd": 0.05,
+     "rng": 14,
+     "type": "AOE"
+    },
+    {
+     "cost": 30000,
+     "dmg": 15,
+     "cd": 0.05,
+     "rng": 16,
+     "type": "AOE"
+    },
+    {
+     "cost": 50000,
+     "dmg": 18,
+     "cd": 0.05,
+     "rng": 18,
+     "type": "AOE"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "toy-bonnie",
    "name": "Toy Bonnie",
-   "rarity": null,
+   "rarity": "Epic",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 1000,
+     "dmg": 40,
+     "cd": 1.0,
+     "rng": 12,
+     "type": "Continuous"
+    },
+    {
+     "cost": 1600,
+     "dmg": 50,
+     "cd": 1.0,
+     "rng": 15,
+     "type": "Continuous"
+    },
+    {
+     "cost": 2000,
+     "dmg": 60,
+     "cd": 1.0,
+     "rng": 18,
+     "type": "Continuous"
+    },
+    {
+     "cost": 3000,
+     "dmg": 75,
+     "cd": 0.75,
+     "rng": 20,
+     "type": "Continuous"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "toy-chica",
    "name": "Toy Chica",
-   "rarity": null,
+   "rarity": "Epic",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 1250,
+     "dmg": 100,
+     "cd": 3.0,
+     "rng": 12,
+     "type": "Explosion"
+    },
+    {
+     "cost": 2500,
+     "dmg": 125,
+     "cd": 3.0,
+     "rng": 15,
+     "type": "Explosion"
+    },
+    {
+     "cost": 4000,
+     "dmg": 150,
+     "cd": 2.0,
+     "rng": 15,
+     "type": "Explosion"
+    },
+    {
+     "cost": 6000,
+     "dmg": 150,
+     "cd": 1.5,
+     "rng": 17,
+     "type": "Explosion"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "toy-freddy",
    "name": "Toy Freddy",
-   "rarity": null,
+   "rarity": "Rare",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 800,
+     "dmg": 40,
+     "cd": 2.0,
+     "rng": 10,
+     "type": "Single"
+    },
+    {
+     "cost": 1000,
+     "dmg": 60,
+     "cd": 2.0,
+     "rng": 12,
+     "type": "Single"
+    },
+    {
+     "cost": 1500,
+     "dmg": 80,
+     "cd": 1.5,
+     "rng": 15,
+     "type": "Single"
+    },
+    {
+     "cost": 2000,
+     "dmg": 100,
+     "cd": 1.5,
+     "rng": 15,
+     "type": "Single"
+    }
+   ],
    "passive": ""
   },
   {
    "id": "withered-bonnie",
    "name": "Withered Bonnie",
-   "rarity": null,
+   "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 20000,
+     "dmg": 25,
+     "cd": 0.05,
+     "rng": 22,
+     "type": "Continuous"
+    },
+    {
+     "cost": 35000,
+     "dmg": 30,
+     "cd": 0.05,
+     "rng": 28,
+     "type": "Continuous"
+    },
+    {
+     "cost": 50000,
+     "dmg": 40,
+     "cd": 0.05,
+     "rng": 32,
+     "type": "Continuous"
+    },
+    {
+     "cost": 70000,
+     "dmg": 50,
+     "cd": 0.05,
+     "rng": 35,
+     "type": "Continuous"
+    }
+   ],
    "passive": ""
   },
   {
@@ -245,8 +829,37 @@
    "rarity": "Rare",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 800,
+     "dmg": 50,
+     "cd": 1.0,
+     "rng": 10,
+     "type": "Single"
+    },
+    {
+     "cost": 1200,
+     "dmg": 75,
+     "cd": 1.0,
+     "rng": 12,
+     "type": "Single"
+    },
+    {
+     "cost": 1500,
+     "dmg": 100,
+     "cd": 1.0,
+     "rng": 15,
+     "type": "Single"
+    },
+    {
+     "cost": 2500,
+     "dmg": 125,
+     "cd": 0.9,
+     "rng": 15,
+     "type": "Single"
+    }
+   ],
    "passive": ""
   },
   {
@@ -255,8 +868,37 @@
    "rarity": "Epic",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 1200,
+     "dmg": 50,
+     "cd": 1.0,
+     "rng": 15,
+     "type": "Dual"
+    },
+    {
+     "cost": 1800,
+     "dmg": 75,
+     "cd": 1.0,
+     "rng": 18,
+     "type": "Dual"
+    },
+    {
+     "cost": 3000,
+     "dmg": 100,
+     "cd": 0.75,
+     "rng": 20,
+     "type": "Dual"
+    },
+    {
+     "cost": 5000,
+     "dmg": 150,
+     "cd": 0.75,
+     "rng": 20,
+     "type": "Dual"
+    }
+   ],
    "passive": ""
   },
   {
@@ -265,8 +907,37 @@
    "rarity": "Mythic",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 5000,
+     "dmg": 14,
+     "cd": 0.05,
+     "rng": 15,
+     "type": "Continuous"
+    },
+    {
+     "cost": 10000,
+     "dmg": 18,
+     "cd": 0.05,
+     "rng": 15,
+     "type": "Continuous"
+    },
+    {
+     "cost": 15000,
+     "dmg": 25,
+     "cd": 0.05,
+     "rng": 20,
+     "type": "Continuous"
+    },
+    {
+     "cost": 25000,
+     "dmg": 30,
+     "cd": 0.05,
+     "rng": 20,
+     "type": "Continuous"
+    }
+   ],
    "passive": ""
   },
   {
@@ -275,8 +946,37 @@
    "rarity": "Secret",
    "category": null,
    "booster": false,
-   "maxPlacements": null,
-   "levels": [],
+   "maxPlacements": 4,
+   "levels": [
+    {
+     "cost": 3000,
+     "dmg": 200,
+     "cd": 1.5,
+     "rng": 15,
+     "type": "Single"
+    },
+    {
+     "cost": 4000,
+     "dmg": 290,
+     "cd": 1.25,
+     "rng": 18,
+     "type": "Single"
+    },
+    {
+     "cost": 6000,
+     "dmg": 370,
+     "cd": 1.25,
+     "rng": 20,
+     "type": "Single"
+    },
+    {
+     "cost": 9000,
+     "dmg": 550,
+     "cd": 1.0,
+     "rng": 20,
+     "type": "Single"
+    }
+   ],
    "passive": ""
   }
  ]

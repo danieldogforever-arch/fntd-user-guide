@@ -40,7 +40,14 @@
       const s = F.stats(u);
       const type = F.typeOf(u);
       const corner = [type ? `<span class="pill type">${F.esc(type)}</span>` : '', F.isBooster(u) ? '<span class="pill boost">Booster</span>' : ''].join('');
-      const body = s
+      const buff = F.isSupport(u) ? F.buffOf(u) : null;
+      const body = buff
+        ? `<div class="cstats">
+            <div class="cstat big" style="grid-column:span 2">Boost<b>${F.buffText(buff)}</b></div>
+            <div class="cstat">Placements<b>${s.placements}</b></div>
+            <div class="cstat">Range<b>${F.num(s.rng, 1)}</b></div>
+          </div>`
+        : s
         ? `<div class="cstats">
             <div class="cstat big">Total DPS<b>${F.num(s.total)}</b></div>
             <div class="cstat">DPS / Unit<b>${F.num(s.dps)}</b></div>

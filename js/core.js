@@ -19,6 +19,7 @@
   F.hasStats = (u) => u && u.levels && u.levels.length > 0;
   F.maxLv = (u) => (F.hasStats(u) ? u.levels.length - 1 : 0);
   F.isBooster = (u) => !!(u && (u.booster || (u.levels || []).some((l) => l.buffDmg || l.buffCd)));
+  F.isSupport = (u) => F.isBooster(u) && F.hasStats(u) && u.levels.every((l) => !l.dmg);
   F.typeOf = (u, lv) => (F.hasStats(u) ? u.levels[lv == null ? F.maxLv(u) : lv].type || '' : '');
   F.placeCost = (u) => (F.hasStats(u) ? u.levels[0].cost : null);
   F.totalCost = (u) => (F.hasStats(u) ? u.levels.reduce((a, l) => a + (l.cost || 0), 0) : null);
@@ -85,6 +86,7 @@
   };
   F.cd = (n) => (n == null ? '—' : F.num(n, n < 1 ? 3 : 2) + 's');
   F.money = (n) => (n == null ? '—' : '$' + Number(n).toLocaleString('en-US'));
+  F.buffText = (b) => [b.dmg !== 1 ? F.num(b.dmg, 3) + 'x damage' : '', b.cd !== 1 ? F.num(b.cd, 3) + 'x cooldown' : '', b.rng !== 1 ? F.num(b.rng, 3) + 'x range' : ''].filter(Boolean).join(' · ');
   F.mult = (m) => (m >= 1 ? '+' + F.num((m - 1) * 100, 1) + '%' : '-' + F.num((1 - m) * 100, 1) + '%');
 
   F.grad = (u) => {

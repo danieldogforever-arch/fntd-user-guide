@@ -135,7 +135,16 @@
     const cls = (k) => (s.mod[k] ? 'boosted' : '');
     const buff = F.isBooster(u) ? F.buffOf(u, st.lv, st.shiny) : null;
 
-    const tiles = `<div class="tiles">
+    const support = F.isSupport(u);
+    const tiles = support ? `<div class="tiles">
+      <div class="tile hi" style="grid-column:span 2"><div class="k">Boost to nearby units</div><div class="v" style="color:#7dffcf">${F.buffText(buff)}</div></div>
+      <div class="tile"><div class="k">Placements</div><div class="v">${s.placements}</div></div>
+      <div class="tile"><div class="k">Range</div><div class="v ${cls('rng')}">${F.num(s.rng, 1)}</div></div>
+      <div class="tile"><div class="k">Cooldown</div><div class="v">${F.cd(u.levels[st.lv].cd)}</div></div>
+      <div class="tile"><div class="k">Placement cost</div><div class="v" style="color:#ffe27a">${F.money(F.placeCost(u))}</div></div>
+      <div class="tile"><div class="k">Cost to max (1 unit)</div><div class="v" style="color:#ffe27a">${F.money(F.totalCost(u))}</div></div>
+      <div class="tile"><div class="k">Cost to max (all)</div><div class="v" style="color:#ffe27a">${F.money(F.totalCost(u) * s.placements)}</div></div>
+    </div>` : `<div class="tiles">
       <div class="tile hi"><div class="k">Total DPS (×${s.placements})</div><div class="v ${s.mod.dmg || s.mod.cd ? 'boosted' : ''}">${F.num(s.total)}</div></div>
       <div class="tile"><div class="k">DPS per unit</div><div class="v ${s.mod.dmg || s.mod.cd ? 'boosted' : ''}">${F.num(s.dps)}</div></div>
       <div class="tile"><div class="k">Damage</div><div class="v ${cls('dmg')}">${F.num(s.dmg, 2)}</div></div>
@@ -153,10 +162,10 @@
     const opts = `<div class="opts">
       <div class="opt"><label>Level</label><div class="lvls" id="lvls">${lvls}</div></div>
       <div class="opt"><label>Enchant</label><select id="ench">${F.game.enchants.map((e) => `<option value="${e.id}" ${e.id === st.enchant ? 'selected' : ''}>${F.esc(e.name)}</option>`).join('')}</select></div>
-      <div class="opt"><label>Damage boost (booster)</label><select id="dmgB">${boostOptions('dmg', st.dmgB)}</select>
+      ${support ? '' : `<div class="opt"><label>Damage boost (booster)</label><select id="dmgB">${boostOptions('dmg', st.dmgB)}</select>
         ${st.dmgB === 'custom' ? `<input class="num-in" id="cDmg" type="number" step="0.05" min="1" value="${st.customDmg}" style="margin-top:6px" title="Damage multiplier, like 1.5">` : ''}</div>
       <div class="opt"><label>Speed boost (booster)</label><select id="cdB">${boostOptions('cd', st.cdB)}</select>
-        ${st.cdB === 'custom' ? `<input class="num-in" id="cCd" type="number" step="0.05" min="0.1" max="1" value="${st.customCd}" style="margin-top:6px" title="Cooldown multiplier, like 0.7">` : ''}</div>
+        ${st.cdB === 'custom' ? `<input class="num-in" id="cCd" type="number" step="0.05" min="0.1" max="1" value="${st.customCd}" style="margin-top:6px" title="Cooldown multiplier, like 0.7">` : ''}</div>`}
       ${ench && ench.boss ? `<div class="opt"><label>Target</label><div class="row"><span class="chip ${!st.vsBoss ? 'on' : ''}" data-boss="0">Normal</span><span class="chip ${st.vsBoss ? 'on' : ''}" data-boss="1">Boss</span></div></div>` : ''}
     </div>`;
 
@@ -166,7 +175,9 @@
         <td class="${cls('dmg')}">${F.num(x.dmg, 2)}</td><td class="${cls('cd')}">${F.cd(x.cd)}</td><td class="${cls('rng')}">${F.num(x.rng, 1)}</td>
         <td>${F.num(x.dps)}</td><td>${F.num(x.total)}</td><td>${F.esc(l.type || '')}</td></tr>`;
     }).join('');
-    const table = `<div class="tscroll"><table class="up"><thead><tr><th>Lv</th><th>Cost</th><th>Damage</th><th>Cooldown</th><th>Range</th><th>DPS / Unit</th><th>Total DPS</th><th>Type</th></tr></thead>
+    const table = support ? `<div class="tscroll"><table class="up"><thead><tr><th>Lv</th><th>Cost</th><th>Boost</th><th>Cooldown</th><th>Range</th><th>Type</th></tr></thead><tbody>
+      ${u.levels.map((l, i) => `<tr class="${i === st.lv ? 'sel' : ''}"><td>${i + 1}</td><td>${F.money(l.cost)}</td><td style="color:#7dffcf">${F.buffText(F.buffOf(u, i, st.shiny))}</td><td>${F.cd(l.cd)}</td><td class="${cls('rng')}">${F.num(F.stats(u, i, o).rng, 1)}</td><td>${F.esc(l.type || '')}</td></tr>`).join('')}</tbody></table></div>`
+      : `<div class="tscroll"><table class="up"><thead><tr><th>Lv</th><th>Cost</th><th>Damage</th><th>Cooldown</th><th>Range</th><th>DPS / Unit</th><th>Total DPS</th><th>Type</th></tr></thead>
       <tbody>${rows}</tbody></table></div>`;
     const texts = ['passive', 'ability', 'notes'].filter((k) => u[k]).map((k) => `<div class="textbox"><h3>${k[0].toUpperCase() + k.slice(1)}</h3>${F.esc(u[k])}</div>`).join('');
 
@@ -175,8 +186,8 @@
     $('shiny').onclick = () => { st.shiny = !st.shiny; drawUnit(); };
     $('lvls').onclick = (e) => { const c = e.target.closest('[data-lv]'); if (c) { st.lv = +c.dataset.lv; drawUnit(); } };
     $('ench').onchange = (e) => { st.enchant = e.target.value; if (!F.enchant[st.enchant].boss) st.vsBoss = false; drawUnit(); };
-    $('dmgB').onchange = (e) => { st.dmgB = e.target.value; drawUnit(); };
-    $('cdB').onchange = (e) => { st.cdB = e.target.value; drawUnit(); };
+    if ($('dmgB')) $('dmgB').onchange = (e) => { st.dmgB = e.target.value; drawUnit(); };
+    if ($('cdB')) $('cdB').onchange = (e) => { st.cdB = e.target.value; drawUnit(); };
     if ($('cDmg')) $('cDmg').onchange = (e) => { st.customDmg = e.target.value; drawUnit(); };
     if ($('cCd')) $('cCd').onchange = (e) => { st.customCd = e.target.value; drawUnit(); };
     el.querySelectorAll('[data-boss]').forEach((c) => (c.onclick = () => { st.vsBoss = c.dataset.boss === '1'; drawUnit(); }));
@@ -258,10 +269,11 @@
       if (s && s.v > cur && !F.isBooster(s.u)) out.push({ k: 'info', t: `${b(weak.u.name)} is your weakest damage unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} team DPS.` });
     }
     // coverage
-    const typesIn = calc.rows.filter((r) => r.s).map((r) => (r.s.type || '').toLowerCase());
-    if (typesIn.length >= 2 && !typesIn.some((t) => t && t !== 'single'))
-      out.push({ k: 'warn', t: 'Your team is all single target. Add an AOE or Splash unit to handle groups of enemies.' });
-    if (typesIn.length >= 3 && !typesIn.includes('single') && F.units.some((u) => F.typeOf(u).toLowerCase() === 'single'))
+    const aoe = (F.game.aoeTypes || []).map((t) => t.toLowerCase());
+    const dmgTypes = calc.rows.filter((r) => r.s && !F.isSupport(r.u)).map((r) => (r.s.type || '').toLowerCase());
+    if (dmgTypes.length >= 2 && !dmgTypes.some((t) => aoe.includes(t)))
+      out.push({ k: 'warn', t: 'Your team has no crowd damage. Add an AOE, Explosion or Continuous unit to handle groups of enemies.' });
+    if (dmgTypes.length >= 3 && dmgTypes.every((t) => aoe.includes(t)))
       out.push({ k: 'info', t: 'No single-target units. A strong single-target unit helps a lot against bosses.' });
     if (!out.length) out.push({ k: 'good', t: 'This team looks solid. No better swaps found with the units in the guide.' });
     return out;

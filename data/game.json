@@ -9,10 +9,11 @@
  ],
  "types": [
   "Single",
+  "Dual",
+  "Melee",
   "AOE",
-  "Splash",
-  "Cone",
-  "Line"
+  "Explosion",
+  "Continuous"
  ],
  "rarities": [
   {
@@ -161,5 +162,10 @@
    "to": "#e8452f",
    "desc": "Unusable. Avoid these."
   }
+ ],
+ "aoeTypes": [
+  "AOE",
+  "Explosion",
+  "Continuous"
  ]
 }
