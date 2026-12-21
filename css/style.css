@@ -17,7 +17,7 @@ body {
   background: #05040a url('../images/background.jpg') center top / 900px auto repeat;
   -webkit-font-smoothing: antialiased;
 }
-body.framed { background: transparent; }
+body.framed { background-attachment: scroll; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 14px 40px; }
 h1, h2, h3, .jua { font-family: 'Jua', sans-serif; font-weight: 400; letter-spacing: .3px; }
 a { color: inherit; }
