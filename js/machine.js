@@ -221,6 +221,8 @@
   }
 
   const totalOf = (t) => F.teamCalc(t).total;
+  // AOE units are kept for crowd control, so we never suggest swapping them out
+  const isAoe = (u) => (F.game.aoeTypes || []).map((t) => t.toLowerCase()).includes(F.typeOf(u).toLowerCase()) && !F.isSupport(u);
   function bestSwap(t, idx) {
     const inTeam = new Set(t.filter(Boolean).map((m) => m.id));
     let best = null;
@@ -248,13 +250,15 @@
     filled.forEach((i) => {
       const u = F.byId[team[i].id]; if (!F.isBooster(u) || !F.hasStats(u)) return;
       const s = bestSwap(team, i); if (!s) return;
-      if (s.v > cur) out.push({ k: 'warn', t: `${b(u.name)} isn't worth the slot on this team. Swapping it for ${b(s.u.name)} gives +${F.num(s.v - cur)} team DPS.` });
-      else out.push({ k: 'good', t: `${b(u.name)} is worth it here: your team does ${F.num(cur - s.v)} more DPS than with the best damage unit in that slot (${F.esc(s.u.name)}).` });
+      const t0 = team.slice(); t0[i] = null; const gain = cur - totalOf(t0);
+      if (s.v > cur) out.push({ k: 'warn', t: `${b(u.name)} isn't worth the slot on this team. Its boost adds +${F.num(gain)} DPS, but ${b(s.u.name)} in that slot would add +${F.num(s.v - totalOf(t0))}.` });
+      else out.push({ k: 'good', t: `${b(u.name)} is worth it here. Its boost adds +${F.num(gain)} DPS, more than the best damage unit you could put in that slot (${F.esc(s.u.name)}, +${F.num(s.v - totalOf(t0))}).` });
     });
     // no booster? try each one
     if (!filled.some((i) => F.isBooster(F.byId[team[i].id])) && boosters.length) {
       let best = null;
       boosters.forEach((bu) => team.forEach((m, i) => {
+        if (m && isAoe(F.byId[m.id])) return;
         const t2 = team.slice(); t2[i] = { id: bu.id, enchant: 'none', shiny: false };
         if (team.some((x) => x && x.id === bu.id)) return;
         const v = totalOf(t2); if (!best || v > best.v) best = { bu, i, v };
@@ -262,17 +266,17 @@
       if (best && best.v > cur) out.push({ k: 'info', t: `Try ${b(best.bu.name)} ${team[best.i] ? 'instead of ' + b(F.byId[team[best.i].id].name) : 'in the empty slot'}: +${F.num(best.v - cur)} team DPS from its boost.` });
     }
     // weakest damage unit
-    const dmgRows = calc.rows.filter((r) => r.s && !F.isBooster(r.u));
+    const dmgRows = calc.rows.filter((r) => r.s && !F.isBooster(r.u) && !isAoe(r.u));
     if (dmgRows.length && empty < 0) {
       const weak = dmgRows.reduce((a, r) => (r.s.total < a.s.total ? r : a));
       const i = team.indexOf(weak.m); const s = bestSwap(team, i);
-      if (s && s.v > cur && !F.isBooster(s.u)) out.push({ k: 'info', t: `${b(weak.u.name)} is your weakest damage unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} team DPS.` });
+      if (s && s.v > cur && !F.isBooster(s.u)) out.push({ k: 'info', t: `${b(weak.u.name)} is your weakest single-target unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} team DPS.` });
     }
     // coverage
     const aoe = (F.game.aoeTypes || []).map((t) => t.toLowerCase());
     const dmgTypes = calc.rows.filter((r) => r.s && !F.isSupport(r.u)).map((r) => (r.s.type || '').toLowerCase());
     if (dmgTypes.length >= 2 && !dmgTypes.some((t) => aoe.includes(t)))
-      out.push({ k: 'warn', t: 'Your team has no crowd damage. Add an AOE, Explosion or Continuous unit to handle groups of enemies.' });
+      out.push({ k: 'warn', t: 'Your team has no crowd damage. Add an AOE or Explosion unit to handle groups of enemies.' });
     if (dmgTypes.length >= 3 && dmgTypes.every((t) => aoe.includes(t)))
       out.push({ k: 'info', t: 'No single-target units. A strong single-target unit helps a lot against bosses.' });
     if (!out.length) out.push({ k: 'good', t: 'This team looks solid. No better swaps found with the units in the guide.' });
