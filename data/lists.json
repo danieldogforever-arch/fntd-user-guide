@@ -7,39 +7,39 @@
    "tiers": {
     "OP": [
      "blighted-endo-freddy",
-     "marionettes-puppeteer"
-    ],
-    "S": [
-     "withered-golden-freddy",
-     "shadow-freddy",
-     "pirate-withered-foxy"
-    ],
-    "A": [
-     "withered-freddy",
-     "golden-freddy",
-     "rockin-bonnie",
-     "baker-toy-chica"
-    ],
-    "B": [
-     "withered-foxy",
-     "withered-bonnie",
-     "mangle",
-     "puppet",
-     "plane-boy",
+     "marionettes-puppeteer",
      "endo-02"
     ],
-    "C": [
-     "withered-chica",
-     "toy-freddy",
-     "toy-bonnie",
-     "toy-chica",
+    "S": [
+     "withered-bonnie",
+     "plane-boy",
+     "withered-golden-freddy",
+     "shadow-freddy",
+     "bonnie",
+     "withered-freddy"
+    ],
+    "A": [
+     "endo",
+     "baker-toy-chica",
+     "pirate-withered-foxy",
+     "mangle",
      "balloon-boy",
-     "endo"
+     "withered-foxy",
+     "golden-freddy"
+    ],
+    "B": [
+     "freddy",
+     "rockin-bonnie",
+     "puppet",
+     "toy-chica"
+    ],
+    "C": [
+     "chica",
+     "toy-bonnie",
+     "withered-chica"
     ],
     "F": [
-     "freddy",
-     "bonnie",
-     "chica",
+     "toy-freddy",
      "foxy"
     ]
    }
@@ -49,46 +49,46 @@
   {
    "id": "starter",
    "title": "Top Starters",
-   "subtitle": "Best early units",
+   "subtitle": "Best Units Under $1,000",
    "units": [
+    "endo-02",
+    "baker-toy-chica",
+    "pirate-withered-foxy",
     "freddy",
-    "bonnie",
+    "rockin-bonnie",
     "chica",
-    "foxy",
-    "toy-freddy",
-    "toy-bonnie",
-    "toy-chica",
-    "balloon-boy"
+    "withered-chica",
+    "toy-freddy"
    ]
   },
   {
    "id": "midgame",
-   "title": "Top Midgame",
-   "subtitle": "Best mid-game units",
+   "title": "Top Midgames",
+   "subtitle": "Best Units in the $1,000-$7,500 Range",
    "units": [
+    "marionettes-puppeteer",
+    "withered-golden-freddy",
+    "bonnie",
     "withered-freddy",
-    "golden-freddy",
-    "rockin-bonnie",
-    "baker-toy-chica",
+    "balloon-boy",
     "withered-foxy",
-    "withered-bonnie",
-    "mangle",
-    "puppet"
+    "toy-chica",
+    "golden-freddy"
    ]
   },
   {
    "id": "endgame",
    "title": "Top Endgame",
-   "subtitle": "Best late-game units",
+   "subtitle": "Best Endgame Units",
    "units": [
     "blighted-endo-freddy",
+    "withered-bonnie",
+    "plane-boy",
     "marionettes-puppeteer",
     "withered-golden-freddy",
     "shadow-freddy",
-    "pirate-withered-foxy",
-    "withered-freddy",
-    "golden-freddy",
-    "rockin-bonnie"
+    "bonnie",
+    "withered-freddy"
    ]
   },
   {

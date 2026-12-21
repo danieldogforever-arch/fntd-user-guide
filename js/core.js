@@ -24,15 +24,15 @@
   F.placeCost = (u) => (F.hasStats(u) ? u.levels[0].cost : null);
   F.totalCost = (u) => (F.hasStats(u) ? u.levels.reduce((a, l) => a + (l.cost || 0), 0) : null);
 
-  /* Booster ability at a level, shiny boosts the bonus part by 10% */
+  /* Booster ability at a level, shiny multiplies the boost by 1.1 (1.24x -> 1.364x) */
   F.buffOf = function (u, lv, shiny) {
     if (!F.hasStats(u)) return { dmg: 1, cd: 1, rng: 1 };
     const L = u.levels[lv == null ? F.maxLv(u) : lv];
     const s = shiny ? 1 + F.game.shinyBonus : 1;
     return {
-      dmg: L.buffDmg ? 1 + (L.buffDmg - 1) * s : 1,
-      cd: L.buffCd ? 1 - (1 - L.buffCd) * s : 1,
-      rng: L.buffRng ? 1 + (L.buffRng - 1) * s : 1,
+      dmg: L.buffDmg ? L.buffDmg * s : 1,
+      cd: L.buffCd ? L.buffCd / s : 1,
+      rng: L.buffRng ? L.buffRng * s : 1,
     };
   };
 

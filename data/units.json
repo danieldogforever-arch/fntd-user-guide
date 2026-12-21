@@ -4,7 +4,7 @@
    "id": "baker-toy-chica",
    "name": "Baker Toy Chica",
    "rarity": "Epic",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -43,7 +43,7 @@
    "id": "balloon-boy",
    "name": "Balloon Boy",
    "rarity": "Mythic",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -82,7 +82,7 @@
    "id": "blighted-endo-freddy",
    "name": "Blighted Endo Freddy",
    "rarity": "Nightmare",
-   "category": null,
+   "category": "Endgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -121,7 +121,7 @@
    "id": "bonnie",
    "name": "Bonnie",
    "rarity": "Mythic",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -130,28 +130,28 @@
      "dmg": 10,
      "cd": 0.05,
      "rng": 18,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 15000,
      "dmg": 15,
      "cd": 0.05,
      "rng": 20,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 25000,
      "dmg": 20,
      "cd": 0.05,
      "rng": 23,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 35000,
      "dmg": 25,
      "cd": 0.05,
      "rng": 26,
-     "type": "Continuous"
+     "type": "Single"
     }
    ],
    "passive": ""
@@ -160,7 +160,7 @@
    "id": "chica",
    "name": "Chica",
    "rarity": "Uncommon",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -199,7 +199,7 @@
    "id": "endo-02",
    "name": "Endo 02",
    "rarity": "Secret",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 4,
    "levels": [
@@ -238,7 +238,7 @@
    "id": "endo",
    "name": "Endo",
    "rarity": "Secret",
-   "category": null,
+   "category": "Midgame",
    "booster": true,
    "maxPlacements": 2,
    "levels": [
@@ -281,7 +281,7 @@
    "id": "foxy",
    "name": "Foxy",
    "rarity": "Rare",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 5,
    "levels": [
@@ -290,28 +290,28 @@
      "dmg": 30,
      "cd": 1.0,
      "rng": 7,
-     "type": "Melee"
+     "type": "Single"
     },
     {
      "cost": 800,
      "dmg": 40,
      "cd": 1.0,
      "rng": 8,
-     "type": "Melee"
+     "type": "Single"
     },
     {
      "cost": 1200,
      "dmg": 50,
      "cd": 1.0,
      "rng": 9,
-     "type": "Melee"
+     "type": "Single"
     },
     {
      "cost": 2000,
      "dmg": 50,
      "cd": 0.75,
      "rng": 10,
-     "type": "Melee"
+     "type": "Single"
     }
    ],
    "passive": ""
@@ -320,7 +320,7 @@
    "id": "freddy",
    "name": "Freddy",
    "rarity": "Uncommon",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 8,
    "levels": [
@@ -359,7 +359,7 @@
    "id": "golden-freddy",
    "name": "Golden Freddy",
    "rarity": "Mythic",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -398,7 +398,7 @@
    "id": "mangle",
    "name": "Mangle",
    "rarity": "Secret",
-   "category": null,
+   "category": "Endgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -437,7 +437,7 @@
    "id": "marionettes-puppeteer",
    "name": "Marionette's Puppeteer",
    "rarity": "Nightmare",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -476,7 +476,7 @@
    "id": "pirate-withered-foxy",
    "name": "Pirate Withered Foxy",
    "rarity": "Secret",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -515,7 +515,7 @@
    "id": "plane-boy",
    "name": "Plane Boy",
    "rarity": "Secret",
-   "category": null,
+   "category": "Endgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -524,28 +524,28 @@
      "dmg": 35,
      "cd": 0.05,
      "rng": 25,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 40000,
      "dmg": 45,
      "cd": 0.05,
      "rng": 30,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 70000,
      "dmg": 60,
      "cd": 0.05,
      "rng": 35,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 100000,
      "dmg": 65,
      "cd": 0.05,
      "rng": 40,
-     "type": "Continuous"
+     "type": "Single"
     }
    ],
    "passive": ""
@@ -554,7 +554,7 @@
    "id": "puppet",
    "name": "Puppet",
    "rarity": "Secret",
-   "category": null,
+   "category": "Endgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -593,7 +593,7 @@
    "id": "rockin-bonnie",
    "name": "Rockin Bonnie",
    "rarity": "Secret",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 5,
    "levels": [
@@ -632,7 +632,7 @@
    "id": "shadow-freddy",
    "name": "Shadow Freddy",
    "rarity": "Secret",
-   "category": null,
+   "category": "Endgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -671,7 +671,7 @@
    "id": "toy-bonnie",
    "name": "Toy Bonnie",
    "rarity": "Epic",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -680,28 +680,28 @@
      "dmg": 40,
      "cd": 1.0,
      "rng": 12,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 1600,
      "dmg": 50,
      "cd": 1.0,
      "rng": 15,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 2000,
      "dmg": 60,
      "cd": 1.0,
      "rng": 18,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 3000,
      "dmg": 75,
      "cd": 0.75,
      "rng": 20,
-     "type": "Continuous"
+     "type": "Single"
     }
    ],
    "passive": ""
@@ -710,7 +710,7 @@
    "id": "toy-chica",
    "name": "Toy Chica",
    "rarity": "Epic",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -749,7 +749,7 @@
    "id": "toy-freddy",
    "name": "Toy Freddy",
    "rarity": "Rare",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -788,7 +788,7 @@
    "id": "withered-bonnie",
    "name": "Withered Bonnie",
    "rarity": "Secret",
-   "category": null,
+   "category": "Endgame",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -797,28 +797,28 @@
      "dmg": 25,
      "cd": 0.05,
      "rng": 22,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 35000,
      "dmg": 30,
      "cd": 0.05,
      "rng": 28,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 50000,
      "dmg": 40,
      "cd": 0.05,
      "rng": 32,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 70000,
      "dmg": 50,
      "cd": 0.05,
      "rng": 35,
-     "type": "Continuous"
+     "type": "Single"
     }
    ],
    "passive": ""
@@ -827,7 +827,7 @@
    "id": "withered-chica",
    "name": "Withered Chica",
    "rarity": "Rare",
-   "category": null,
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
@@ -866,7 +866,7 @@
    "id": "withered-foxy",
    "name": "Withered Foxy",
    "rarity": "Epic",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -875,28 +875,28 @@
      "dmg": 50,
      "cd": 1.0,
      "rng": 15,
-     "type": "Dual"
+     "type": "Single"
     },
     {
      "cost": 1800,
      "dmg": 75,
      "cd": 1.0,
      "rng": 18,
-     "type": "Dual"
+     "type": "Single"
     },
     {
      "cost": 3000,
      "dmg": 100,
      "cd": 0.75,
      "rng": 20,
-     "type": "Dual"
+     "type": "Single"
     },
     {
      "cost": 5000,
      "dmg": 150,
      "cd": 0.75,
      "rng": 20,
-     "type": "Dual"
+     "type": "Single"
     }
    ],
    "passive": ""
@@ -905,7 +905,7 @@
    "id": "withered-freddy",
    "name": "Withered Freddy",
    "rarity": "Mythic",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 3,
    "levels": [
@@ -914,28 +914,28 @@
      "dmg": 14,
      "cd": 0.05,
      "rng": 15,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 10000,
      "dmg": 18,
      "cd": 0.05,
      "rng": 15,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 15000,
      "dmg": 25,
      "cd": 0.05,
      "rng": 20,
-     "type": "Continuous"
+     "type": "Single"
     },
     {
      "cost": 25000,
      "dmg": 30,
      "cd": 0.05,
      "rng": 20,
-     "type": "Continuous"
+     "type": "Single"
     }
    ],
    "passive": ""
@@ -944,7 +944,7 @@
    "id": "withered-golden-freddy",
    "name": "Withered Golden Freddy",
    "rarity": "Secret",
-   "category": null,
+   "category": "Midgame",
    "booster": false,
    "maxPlacements": 4,
    "levels": [
