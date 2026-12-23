@@ -10,6 +10,8 @@
  "types": [
   "Single",
   "AOE",
+  "Line AOE",
+  "Cone AOE",
   "Explosion"
  ],
  "rarities": [
@@ -162,6 +164,8 @@
  ],
  "aoeTypes": [
   "AOE",
+  "Line AOE",
+  "Cone AOE",
   "Explosion"
  ]
 }

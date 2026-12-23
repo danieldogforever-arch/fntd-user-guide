@@ -55,23 +55,23 @@
      "type": "Explosion"
     },
     {
-     "cost": 10000,
+     "cost": 8000,
      "dmg": 250,
      "cd": 3.5,
      "rng": 15,
      "type": "Explosion"
     },
     {
-     "cost": 15000,
+     "cost": 12000,
      "dmg": 300,
      "cd": 3.0,
      "rng": 18,
      "type": "Explosion"
     },
     {
-     "cost": 25000,
+     "cost": 20000,
      "dmg": 350,
-     "cd": 3.0,
+     "cd": 2.6,
      "rng": 25,
      "type": "Explosion"
     }
@@ -226,7 +226,7 @@
     },
     {
      "cost": 2200,
-     "dmg": 60,
+     "dmg": 55,
      "cd": 0.3,
      "rng": 25,
      "type": "Single"
@@ -283,35 +283,35 @@
    "rarity": "Rare",
    "category": "Starter",
    "booster": false,
-   "maxPlacements": 5,
+   "maxPlacements": 4,
    "levels": [
     {
      "cost": 600,
      "dmg": 30,
      "cd": 1.0,
      "rng": 7,
-     "type": "Single"
+     "type": "Line AOE"
     },
     {
      "cost": 800,
      "dmg": 40,
      "cd": 1.0,
      "rng": 8,
-     "type": "Single"
+     "type": "Line AOE"
     },
     {
      "cost": 1200,
      "dmg": 50,
      "cd": 1.0,
      "rng": 9,
-     "type": "Single"
+     "type": "Line AOE"
     },
     {
      "cost": 2000,
      "dmg": 50,
      "cd": 0.75,
-     "rng": 10,
-     "type": "Single"
+     "rng": 12,
+     "type": "Line AOE"
     }
    ],
    "passive": ""
@@ -386,7 +386,7 @@
     },
     {
      "cost": 15000,
-     "dmg": 250,
+     "dmg": 350,
      "cd": 1.0,
      "rng": 20,
      "type": "Single"
@@ -442,28 +442,28 @@
    "maxPlacements": 2,
    "levels": [
     {
-     "cost": 5000,
+     "cost": 12000,
      "dmg": 300,
      "cd": 2.0,
      "rng": 15,
      "type": "AOE"
     },
     {
-     "cost": 7000,
+     "cost": 19700,
      "dmg": 450,
      "cd": 2.0,
      "rng": 17,
      "type": "AOE"
     },
     {
-     "cost": 10000,
+     "cost": 28100,
      "dmg": 650,
      "cd": 2.0,
      "rng": 19,
      "type": "AOE"
     },
     {
-     "cost": 15000,
+     "cost": 42200,
      "dmg": 800,
      "cd": 1.5,
      "rng": 21,
@@ -581,8 +581,8 @@
     },
     {
      "cost": 25000,
-     "dmg": 1500,
-     "cd": 7.0,
+     "dmg": 2500,
+     "cd": 4.5,
      "rng": 45,
      "type": "Single"
     }
@@ -683,23 +683,23 @@
      "type": "Single"
     },
     {
-     "cost": 1600,
+     "cost": 2200,
      "dmg": 50,
      "cd": 1.0,
      "rng": 15,
      "type": "Single"
     },
     {
-     "cost": 2000,
+     "cost": 2700,
      "dmg": 60,
      "cd": 1.0,
      "rng": 18,
      "type": "Single"
     },
     {
-     "cost": 3000,
-     "dmg": 75,
-     "cd": 0.75,
+     "cost": 4100,
+     "dmg": 110,
+     "cd": 0.6,
      "rng": 20,
      "type": "Single"
     }
@@ -743,7 +743,8 @@
      "type": "Explosion"
     }
    ],
-   "passive": ""
+   "passive": "",
+   "notes": "Explosion size: 8"
   },
   {
    "id": "toy-freddy",
@@ -758,28 +759,28 @@
      "dmg": 40,
      "cd": 2.0,
      "rng": 10,
-     "type": "Single"
+     "type": "Cone AOE"
     },
     {
      "cost": 1000,
      "dmg": 60,
      "cd": 2.0,
      "rng": 12,
-     "type": "Single"
+     "type": "Cone AOE"
     },
     {
      "cost": 1500,
      "dmg": 80,
      "cd": 1.5,
      "rng": 15,
-     "type": "Single"
+     "type": "Cone AOE"
     },
     {
      "cost": 2000,
      "dmg": 100,
      "cd": 1.5,
      "rng": 15,
-     "type": "Single"
+     "type": "Cone AOE"
     }
    ],
    "passive": ""
