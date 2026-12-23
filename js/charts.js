@@ -46,11 +46,11 @@
       const body = s && mode === 'starter' && !buff
         ? `<div class="cstats">
             <div class="cstat big">Placement DPS<b>${F.num(s1.total)}</b></div>
-            <div class="cstat">Max DPS<b>${F.num(s.total)}</b></div>
+            <div class="cstat">Total DPS<b>${F.num(s.total)}</b></div>
             <div class="cstat">Placements<b>${s.placements}</b></div>
-            <div class="cstat">Damage<b>${F.num(s1.dmg, 2)}</b></div>
-            <div class="cstat">Cooldown<b>${F.cd(s1.cd)}</b></div>
-            <div class="cstat">Range<b>${F.num(s1.rng, 1)}</b></div>
+            <div class="cstat">Damage<b>${F.num(s.dmg, 2)}</b></div>
+            <div class="cstat">Cooldown<b>${F.cd(s.cd)}</b></div>
+            <div class="cstat">Range<b>${F.num(s.rng, 1)}</b></div>
           </div>`
         : s && mode === 'slow' && !buff
         ? `<div class="cstats">
@@ -82,7 +82,7 @@
         <div class="cpic">${F.card(u, { size: 108 })}${F.hasStats(u) ? `<span class="pill cost">${F.money(F.placeCost(u))}</span>` : ''}</div>
         <div class="cinfo"><div class="cname"><a ${F.linkAttrs(u.id)}>${F.esc(u.name)}</a></div>${body}</div></div>`;
     }).join('');
-    return `<div class="capture" id="cap">${F.brandHeader(c.title, (c.subtitle ? c.subtitle + ' · ' : '') + (c.mode === 'starter' ? 'Placement DPS = all placements at level 1' : 'Stats at max level'))}
+    return `<div class="capture" id="cap">${F.brandHeader(c.title, (c.subtitle ? c.subtitle + ' · ' : '') + (c.mode === 'starter' ? 'Placement DPS = all placements at level 1, other stats at max level' : 'Stats at max level'))}
       <div class="chart-grid">${items}</div></div>
       <div class="save-row"><button class="btn primary" id="save">Save as image</button></div>`;
   }
