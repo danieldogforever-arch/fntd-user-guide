@@ -599,31 +599,35 @@
    "levels": [
     {
      "cost": 500,
-     "dmg": 5,
+     "dmg": 14,
      "cd": 0.75,
      "rng": 15,
-     "type": "AOE"
+     "type": "AOE",
+     "size": "Full"
     },
     {
      "cost": 800,
-     "dmg": 7,
+     "dmg": 20,
      "cd": 0.75,
      "rng": 18,
-     "type": "AOE"
+     "type": "AOE",
+     "size": "Full"
     },
     {
      "cost": 1200,
-     "dmg": 10,
+     "dmg": 29,
      "cd": 0.75,
      "rng": 20,
-     "type": "AOE"
+     "type": "AOE",
+     "size": "Full"
     },
     {
      "cost": 1600,
-     "dmg": 14,
+     "dmg": 40,
      "cd": 0.75,
      "rng": 20,
-     "type": "AOE"
+     "type": "AOE",
+     "size": "Full"
     }
    ],
    "passive": ""
