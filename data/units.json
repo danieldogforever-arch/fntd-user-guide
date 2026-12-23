@@ -322,7 +322,7 @@
    "rarity": "Uncommon",
    "category": "Starter",
    "booster": false,
-   "maxPlacements": 8,
+   "maxPlacements": 5,
    "levels": [
     {
      "cost": 300,
