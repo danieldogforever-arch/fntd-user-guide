@@ -59,7 +59,8 @@
     "chica",
     "withered-chica",
     "toy-freddy"
-   ]
+   ],
+   "mode": "starter"
   },
   {
    "id": "midgame",
@@ -89,6 +90,18 @@
     "shadow-freddy",
     "bonnie",
     "withered-freddy"
+   ]
+  },
+  {
+   "id": "slow",
+   "title": "Top Slowers",
+   "subtitle": "Best units for slowing enemies",
+   "mode": "slow",
+   "units": [
+    "black-ice-freddy",
+    "freddy-frostbear",
+    "paperpals",
+    "dark-frostbear"
    ]
   },
   {

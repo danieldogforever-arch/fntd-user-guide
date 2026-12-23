@@ -719,32 +719,35 @@
      "dmg": 100,
      "cd": 3.0,
      "rng": 12,
-     "type": "Explosion"
+     "type": "Explosion",
+     "size": "8"
     },
     {
      "cost": 2500,
      "dmg": 125,
      "cd": 3.0,
      "rng": 15,
-     "type": "Explosion"
+     "type": "Explosion",
+     "size": "8"
     },
     {
      "cost": 4000,
      "dmg": 150,
      "cd": 2.0,
      "rng": 15,
-     "type": "Explosion"
+     "type": "Explosion",
+     "size": "8"
     },
     {
      "cost": 6000,
      "dmg": 150,
      "cd": 1.5,
      "rng": 17,
-     "type": "Explosion"
+     "type": "Explosion",
+     "size": "8"
     }
    ],
-   "passive": "",
-   "notes": "Explosion size: 8"
+   "passive": ""
   },
   {
    "id": "toy-freddy",
@@ -979,6 +982,405 @@
     }
    ],
    "passive": ""
+  },
+  {
+   "id": "festive-withered-foxy",
+   "name": "Festive Withered Foxy",
+   "rarity": "Epic",
+   "category": "Starter",
+   "booster": false,
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 700,
+     "dmg": 40,
+     "cd": 1,
+     "rng": 11,
+     "type": "Single"
+    },
+    {
+     "cost": 900,
+     "dmg": 55,
+     "cd": 0.9,
+     "rng": 13,
+     "type": "Single"
+    },
+    {
+     "cost": 1400,
+     "dmg": 70,
+     "cd": 0.8,
+     "rng": 14,
+     "type": "Single"
+    },
+    {
+     "cost": 2000,
+     "dmg": 90,
+     "cd": 0.6,
+     "rng": 16,
+     "type": "Single"
+    }
+   ],
+   "passive": ""
+  },
+  {
+   "id": "paper-elves",
+   "name": "Paper Elves",
+   "rarity": "Mythic",
+   "category": "Midgame",
+   "booster": false,
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 3000,
+     "dmg": 150,
+     "cd": 3,
+     "rng": 12,
+     "type": "AOE",
+     "size": "Full"
+    },
+    {
+     "cost": 5000,
+     "dmg": 190,
+     "cd": 3,
+     "rng": 13,
+     "type": "AOE",
+     "size": "Full"
+    },
+    {
+     "cost": 9000,
+     "dmg": 240,
+     "cd": 2.75,
+     "rng": 14,
+     "type": "AOE",
+     "size": "Full"
+    },
+    {
+     "cost": 14000,
+     "dmg": 300,
+     "cd": 2.5,
+     "rng": 15,
+     "type": "AOE",
+     "size": "Full"
+    }
+   ],
+   "passive": ""
+  },
+  {
+   "id": "reindeer-withered-bonnie",
+   "name": "Reindeer Withered Bonnie",
+   "rarity": "Secret",
+   "category": "Endgame",
+   "booster": false,
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 14500,
+     "dmg": 55,
+     "cd": 0.2,
+     "rng": 20,
+     "type": "Single"
+    },
+    {
+     "cost": 20000,
+     "dmg": 75,
+     "cd": 0.2,
+     "rng": 22,
+     "type": "Single"
+    },
+    {
+     "cost": 30000,
+     "dmg": 95,
+     "cd": 0.2,
+     "rng": 25,
+     "type": "Single"
+    },
+    {
+     "cost": 40000,
+     "dmg": 120,
+     "cd": 0.2,
+     "rng": 27,
+     "type": "Single"
+    }
+   ],
+   "passive": ""
+  },
+  {
+   "id": "paperpals",
+   "name": "Paperpals",
+   "rarity": "Secret",
+   "category": "Endgame",
+   "booster": false,
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 10000,
+     "dmg": 150,
+     "cd": 1,
+     "rng": 20,
+     "type": "Cone AOE",
+     "size": "50"
+    },
+    {
+     "cost": 12000,
+     "dmg": 180,
+     "cd": 1,
+     "rng": 22,
+     "type": "Cone AOE",
+     "size": "50"
+    },
+    {
+     "cost": 17500,
+     "dmg": 220,
+     "cd": 0.95,
+     "rng": 24,
+     "type": "Cone AOE",
+     "size": "50"
+    },
+    {
+     "cost": 25000,
+     "dmg": 260,
+     "cd": 0.9,
+     "rng": 26,
+     "type": "Cone AOE",
+     "size": "50"
+    }
+   ],
+   "passive": "Attacks slow enemies by 20% for 1 second.",
+   "passiveName": "Slow",
+   "slow": {
+    "pct": 20,
+    "dur": 1
+   }
+  },
+  {
+   "id": "nutcracker-chica",
+   "name": "Nutcracker Chica",
+   "rarity": "Secret",
+   "category": "Midgame",
+   "booster": false,
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 2000,
+     "dmg": 100,
+     "cd": 1,
+     "rng": 18,
+     "type": "Line AOE",
+     "size": "5"
+    },
+    {
+     "cost": 4000,
+     "dmg": 150,
+     "cd": 1,
+     "rng": 20,
+     "type": "Line AOE",
+     "size": "5"
+    },
+    {
+     "cost": 6000,
+     "dmg": 200,
+     "cd": 0.9,
+     "rng": 22,
+     "type": "Line AOE",
+     "size": "5"
+    },
+    {
+     "cost": 8000,
+     "dmg": 260,
+     "cd": 0.8,
+     "rng": 24,
+     "type": "Line AOE",
+     "size": "5"
+    }
+   ],
+   "passive": ""
+  },
+  {
+   "id": "freddy-frostbear",
+   "name": "Freddy Frostbear",
+   "rarity": "Secret",
+   "category": "Midgame",
+   "booster": false,
+   "maxPlacements": 3,
+   "levels": [
+    {
+     "cost": 2500,
+     "dmg": 90,
+     "cd": 1,
+     "rng": 20,
+     "type": "Line AOE",
+     "size": "5"
+    },
+    {
+     "cost": 5000,
+     "dmg": 120,
+     "cd": 1,
+     "rng": 22,
+     "type": "Line AOE",
+     "size": "5"
+    },
+    {
+     "cost": 8000,
+     "dmg": 160,
+     "cd": 0.9,
+     "rng": 24,
+     "type": "Line AOE",
+     "size": "5"
+    },
+    {
+     "cost": 12000,
+     "dmg": 200,
+     "cd": 0.8,
+     "rng": 25,
+     "type": "Line AOE",
+     "size": "5"
+    }
+   ],
+   "passive": "Attacks slow enemies by 20% for 2 seconds.",
+   "passiveName": "Icicles",
+   "slow": {
+    "pct": 20,
+    "dur": 2
+   }
+  },
+  {
+   "id": "endo-0tree",
+   "name": "Endo 0Tree",
+   "rarity": "Secret",
+   "category": "Midgame",
+   "booster": true,
+   "maxPlacements": 1,
+   "levels": [
+    {
+     "cost": 1500,
+     "dmg": 0,
+     "cd": 1,
+     "rng": 18,
+     "type": "Support",
+     "buffRng": 1.08
+    },
+    {
+     "cost": 2000,
+     "dmg": 0,
+     "cd": 1,
+     "rng": 20,
+     "type": "Support",
+     "buffRng": 1.1
+    },
+    {
+     "cost": 3000,
+     "dmg": 0,
+     "cd": 1,
+     "rng": 22,
+     "type": "Support",
+     "buffRng": 1.12
+    },
+    {
+     "cost": 4000,
+     "dmg": 0,
+     "cd": 1,
+     "rng": 24,
+     "type": "Support",
+     "buffRng": 1.15
+    }
+   ],
+   "passive": ""
+  },
+  {
+   "id": "dark-frostbear",
+   "name": "Dark Frostbear",
+   "rarity": "Secret",
+   "category": "Midgame",
+   "booster": false,
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 1500,
+     "dmg": 60,
+     "cd": 1.2,
+     "rng": 20,
+     "type": "Cone AOE",
+     "size": "65"
+    },
+    {
+     "cost": 2500,
+     "dmg": 70,
+     "cd": 1.1,
+     "rng": 22,
+     "type": "Cone AOE",
+     "size": "65"
+    },
+    {
+     "cost": 4000,
+     "dmg": 80,
+     "cd": 1,
+     "rng": 24,
+     "type": "Cone AOE",
+     "size": "65"
+    },
+    {
+     "cost": 6000,
+     "dmg": 90,
+     "cd": 1,
+     "rng": 25,
+     "type": "Cone AOE",
+     "size": "65"
+    }
+   ],
+   "passive": "Attacks slow enemies by 15% for 1 second.",
+   "passiveName": "Slow",
+   "slow": {
+    "pct": 15,
+    "dur": 1
+   }
+  },
+  {
+   "id": "black-ice-freddy",
+   "name": "Black Ice Freddy",
+   "rarity": "Nightmare",
+   "category": "Endgame",
+   "booster": false,
+   "maxPlacements": 2,
+   "levels": [
+    {
+     "cost": 30000,
+     "dmg": 550,
+     "cd": 3,
+     "rng": 22,
+     "type": "Cone AOE",
+     "size": "90"
+    },
+    {
+     "cost": 40000,
+     "dmg": 700,
+     "cd": 2.75,
+     "rng": 24,
+     "type": "Cone AOE",
+     "size": "90"
+    },
+    {
+     "cost": 45000,
+     "dmg": 850,
+     "cd": 2.5,
+     "rng": 26,
+     "type": "Cone AOE",
+     "size": "90"
+    },
+    {
+     "cost": 50000,
+     "dmg": 1000,
+     "cd": 2.5,
+     "rng": 28,
+     "type": "Cone AOE",
+     "size": "90"
+    }
+   ],
+   "passive": "Attacks slow enemies by 25% for 1.5 seconds.",
+   "passiveName": "Slow",
+   "slow": {
+    "pct": 25,
+    "dur": 1.5
+   }
   }
  ]
 }

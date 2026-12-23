@@ -63,6 +63,7 @@ a.ucard-wrap:hover .ucard { transform: translateY(-2px) scale(1.04); }
 .pill.type { border-color: rgba(255,255,255,.5); }
 .pill.cost { color: #ffe27a; border-color: rgba(255, 226, 122, .45); background: rgba(255, 226, 122, .08); }
 .pill.rar { color: #111; border: 0; background: var(--g); }
+.pill.slow { color: #8fd8ff; border-color: rgba(143,216,255,.5); }
 .pill.boost { color: #7dffcf; border-color: rgba(125,255,207,.5); }
 
 /* ---------- capture (tier list / chart) ---------- */

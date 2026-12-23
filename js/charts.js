@@ -38,10 +38,30 @@
     const items = c.units.slice(0, 8).map((id, i) => {
       const u = F.byId[id]; if (!u) return '';
       const s = F.stats(u);
-      const type = F.typeOf(u);
+      const type = F.typeLabel(u);
       const corner = [type ? `<span class="pill type">${F.esc(type)}</span>` : '', F.isBooster(u) ? '<span class="pill boost">Booster</span>' : ''].join('');
       const buff = F.isSupport(u) ? F.buffOf(u) : null;
-      const body = buff
+      const s1 = F.stats(u, 0);
+      const mode = c.mode || '';
+      const body = s && mode === 'starter' && !buff
+        ? `<div class="cstats">
+            <div class="cstat big">Placement DPS<b>${F.num(s1.total)}</b></div>
+            <div class="cstat">Max DPS<b>${F.num(s.total)}</b></div>
+            <div class="cstat">Placements<b>${s.placements}</b></div>
+            <div class="cstat">Damage<b>${F.num(s1.dmg, 2)}</b></div>
+            <div class="cstat">Cooldown<b>${F.cd(s1.cd)}</b></div>
+            <div class="cstat">Range<b>${F.num(s1.rng, 1)}</b></div>
+          </div>`
+        : s && mode === 'slow' && !buff
+        ? `<div class="cstats">
+            <div class="cstat big">Slow<b>${u.slow ? F.esc(F.slowText(u)) : '—'}</b></div>
+            <div class="cstat">Total DPS<b>${F.num(s.total)}</b></div>
+            <div class="cstat">Placements<b>${s.placements}</b></div>
+            <div class="cstat">Damage<b>${F.num(s.dmg, 2)}</b></div>
+            <div class="cstat">Cooldown<b>${F.cd(s.cd)}</b></div>
+            <div class="cstat">Range<b>${F.num(s.rng, 1)}</b></div>
+          </div>`
+        : buff
         ? `<div class="cstats">
             <div class="cstat big" style="grid-column:span 2">Boost<b>${F.buffText(buff)}</b></div>
             <div class="cstat">Placements<b>${s.placements}</b></div>
@@ -62,7 +82,7 @@
         <div class="cpic">${F.card(u, { size: 108 })}${F.hasStats(u) ? `<span class="pill cost">${F.money(F.placeCost(u))}</span>` : ''}</div>
         <div class="cinfo"><div class="cname"><a ${F.linkAttrs(u.id)}>${F.esc(u.name)}</a></div>${body}</div></div>`;
     }).join('');
-    return `<div class="capture" id="cap">${F.brandHeader(c.title, (c.subtitle ? c.subtitle + ' · ' : '') + 'Stats at max level')}
+    return `<div class="capture" id="cap">${F.brandHeader(c.title, (c.subtitle ? c.subtitle + ' · ' : '') + (c.mode === 'starter' ? 'Placement DPS = all placements at level 1' : 'Stats at max level'))}
       <div class="chart-grid">${items}</div></div>
       <div class="save-row"><button class="btn primary" id="save">Save as image</button></div>`;
   }

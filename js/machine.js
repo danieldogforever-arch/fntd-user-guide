@@ -43,7 +43,7 @@
 
   /* ---------------- directory ---------------- */
   const dir = $('dir');
-  const filt = { rarity: new Set(), stage: new Set(), type: new Set(), booster: false };
+  const filt = { rarity: new Set(), stage: new Set(), type: new Set(), booster: false, slow: false };
   const types = [...new Set(F.units.flatMap((u) => (u.levels || []).map((l) => l.type)).filter(Boolean))];
   $('dirBtn').addEventListener('click', () => { dir.hidden = !dir.hidden; if (!dir.hidden) drawDir(); });
   function chips(group, items) {
@@ -54,14 +54,16 @@
       (!filt.rarity.size || filt.rarity.has(u.rarity)) &&
       (!filt.stage.size || filt.stage.has(u.category)) &&
       (!filt.type.size || filt.type.has(F.typeOf(u))) &&
-      (!filt.booster || F.isBooster(u)));
+      (!filt.booster || F.isBooster(u)) &&
+      (!filt.slow || !!u.slow));
     list.sort((a, b) => ((F.rarity[b.rarity] || { order: -1 }).order - (F.rarity[a.rarity] || { order: -1 }).order) || a.name.localeCompare(b.name));
     dir.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Unit Directory</h2>
       <button class="btn" id="dirClose">Close</button></div>
       <div class="filters" style="margin-top:10px">
         <div class="row"><label>Rarity</label>${chips('rarity', F.game.rarities.map((r) => r.id))}</div>
         <div class="row"><label>Stage</label>${chips('stage', F.game.stages)}
-          <span class="chip ${filt.booster ? 'on' : ''}" data-g="booster">Booster</span></div>
+          <span class="chip ${filt.booster ? 'on' : ''}" data-g="booster">Booster</span>
+          <span class="chip ${filt.slow ? 'on' : ''}" data-g="slow">Slow</span></div>
         ${types.length ? `<div class="row"><label>Type</label>${chips('type', types)}</div>` : ''}
       </div>
       <div class="muted" style="margin-top:8px;font-weight:800">${list.length} unit${list.length === 1 ? '' : 's'}</div>
@@ -70,7 +72,7 @@
   }
   dir.addEventListener('click', (e) => {
     const c = e.target.closest('.chip'); if (!c) return;
-    if (c.dataset.g === 'booster') filt.booster = !filt.booster;
+    if (c.dataset.g === 'booster' || c.dataset.g === 'slow') filt[c.dataset.g] = !filt[c.dataset.g];
     else { const s = filt[c.dataset.g]; s.has(c.dataset.v) ? s.delete(c.dataset.v) : s.add(c.dataset.v); }
     drawDir();
   });
@@ -112,12 +114,13 @@
 
   function drawUnit() {
     const u = F.byId[st.id]; const el = $('unit');
-    const type = F.typeOf(u, st.lv);
+    const type = F.typeLabel(u, st.lv);
     const badges = [
       u.rarity ? `<span class="pill rar" style="--g:${F.grad(u)}">${u.rarity}</span>` : '',
       type ? `<span class="pill type">${F.esc(type)}</span>` : '',
       u.category ? `<span class="pill">${u.category}</span>` : '',
       F.isBooster(u) ? '<span class="pill boost">Booster</span>' : '',
+      u.slow ? '<span class="pill slow">Slow</span>' : '',
     ].join('');
     const left = `<div><div class="bigcard">${F.card(u, { link: false, size: 300 })}
         <button class="shiny-btn ${st.shiny ? 'on' : ''}" id="shiny" title="Shiny: +${F.game.shinyBonus * 100}% ${F.isBooster(u) ? 'boost' : 'damage'}">${SPARK}</button></div>
@@ -151,6 +154,8 @@
       <div class="tile"><div class="k">Cooldown</div><div class="v ${cls('cd')}">${F.cd(s.cd)}</div></div>
       <div class="tile"><div class="k">Range</div><div class="v ${cls('rng')}">${F.num(s.rng, 1)}</div></div>
       <div class="tile"><div class="k">Placements</div><div class="v">${s.placements}</div></div>
+      <div class="tile"><div class="k">Placement DPS (Lv 1, all)</div><div class="v">${F.num(F.stats(u, 0, o).total)}</div></div>
+      ${u.slow ? `<div class="tile"><div class="k">Slow</div><div class="v" style="color:#8fd8ff">${F.esc(F.slowText(u))}</div></div>` : ''}
       <div class="tile"><div class="k">Placement cost</div><div class="v" style="color:#ffe27a">${F.money(F.placeCost(u))}</div></div>
       <div class="tile"><div class="k">Cost to max (1 unit)</div><div class="v" style="color:#ffe27a">${F.money(F.totalCost(u))}</div></div>
       <div class="tile"><div class="k">Cost to max (all)</div><div class="v" style="color:#ffe27a">${F.money(F.totalCost(u) * s.placements)}</div></div>
@@ -173,13 +178,13 @@
       const x = F.stats(u, i, o);
       return `<tr class="${i === st.lv ? 'sel' : ''}"><td>${i + 1}</td><td>${F.money(l.cost)}</td>
         <td class="${cls('dmg')}">${F.num(x.dmg, 2)}</td><td class="${cls('cd')}">${F.cd(x.cd)}</td><td class="${cls('rng')}">${F.num(x.rng, 1)}</td>
-        <td>${F.num(x.dps)}</td><td>${F.num(x.total)}</td><td>${F.esc(l.type || '')}</td></tr>`;
+        <td>${F.num(x.dps)}</td><td>${F.num(x.total)}</td><td>${F.esc(F.typeLabel(u, i))}</td></tr>`;
     }).join('');
     const table = support ? `<div class="tscroll"><table class="up"><thead><tr><th>Lv</th><th>Cost</th><th>Boost</th><th>Cooldown</th><th>Range</th><th>Type</th></tr></thead><tbody>
       ${u.levels.map((l, i) => `<tr class="${i === st.lv ? 'sel' : ''}"><td>${i + 1}</td><td>${F.money(l.cost)}</td><td style="color:#7dffcf">${F.buffText(F.buffOf(u, i, st.shiny))}</td><td>${F.cd(l.cd)}</td><td class="${cls('rng')}">${F.num(F.stats(u, i, o).rng, 1)}</td><td>${F.esc(l.type || '')}</td></tr>`).join('')}</tbody></table></div>`
       : `<div class="tscroll"><table class="up"><thead><tr><th>Lv</th><th>Cost</th><th>Damage</th><th>Cooldown</th><th>Range</th><th>DPS / Unit</th><th>Total DPS</th><th>Type</th></tr></thead>
       <tbody>${rows}</tbody></table></div>`;
-    const texts = ['passive', 'ability', 'notes'].filter((k) => u[k]).map((k) => `<div class="textbox"><h3>${k[0].toUpperCase() + k.slice(1)}</h3>${F.esc(u[k])}</div>`).join('');
+    const texts = ['passive', 'ability', 'notes'].filter((k) => u[k]).map((k) => `<div class="textbox"><h3>${k === 'passive' && u.passiveName ? 'Passive: ' + F.esc(u.passiveName) : k[0].toUpperCase() + k.slice(1)}</h3>${F.esc(u[k])}</div>`).join('');
 
     el.innerHTML = `<div class="unit-view">${left}<div class="panel">${tiles}${opts}</div></div>${table}${texts}`;
 
@@ -260,6 +265,8 @@
     // boosters on the team: worth the slot?
     filled.forEach((i) => {
       const u = F.byId[team[i].id]; if (!F.isBooster(u) || !F.hasStats(u)) return;
+      const bb = F.buffOf(u, null, team[i].shiny);
+      if (bb.dmg === 1 && bb.cd === 1) { out.push({ k: 'info', t: `${b(u.name)} boosts range (${F.buffText(bb)}), which doesn't change DPS. Keep it if your units need the extra reach.` }); return; }
       const s = bestSwap(team, i); if (!s) return;
       const t0 = team.slice(); t0[i] = null; const gain = cur - totalOf(t0);
       if (s.v > cur) out.push({ k: 'warn', t: `${b(u.name)} isn't worth the slot on this team. Its boost adds +${F.num(gain)} DPS, but ${b(s.u.name)} in that slot would add +${F.num(s.v - totalOf(t0))}.` });

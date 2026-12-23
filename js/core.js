@@ -21,6 +21,13 @@
   F.isBooster = (u) => !!(u && (u.booster || (u.levels || []).some((l) => l.buffDmg || l.buffCd)));
   F.isSupport = (u) => F.isBooster(u) && F.hasStats(u) && u.levels.every((l) => !l.dmg);
   F.typeOf = (u, lv) => (F.hasStats(u) ? u.levels[lv == null ? F.maxLv(u) : lv].type || '' : '');
+  F.typeLabel = (u, lv) => {
+    if (!F.hasStats(u)) return '';
+    const L = u.levels[lv == null ? F.maxLv(u) : lv];
+    if (!L.size) return L.type || '';
+    return L.size === 'Full' ? 'Full ' + L.type : L.type + ' ' + L.size;
+  };
+  F.slowText = (u) => (u && u.slow ? u.slow.pct + '% for ' + u.slow.dur + 's' : '');
   F.placeCost = (u) => (F.hasStats(u) ? u.levels[0].cost : null);
   F.totalCost = (u) => (F.hasStats(u) ? u.levels.reduce((a, l) => a + (l.cost || 0), 0) : null);
 
