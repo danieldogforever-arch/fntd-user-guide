@@ -5,43 +5,12 @@
    "title": "Overall Tier List",
    "subtitle": "FNTD Legacy",
    "tiers": {
-    "OP": [
-     "blighted-endo-freddy",
-     "marionettes-puppeteer",
-     "endo-02"
-    ],
-    "S": [
-     "withered-bonnie",
-     "plane-boy",
-     "withered-golden-freddy",
-     "shadow-freddy",
-     "bonnie",
-     "withered-freddy"
-    ],
-    "A": [
-     "endo",
-     "baker-toy-chica",
-     "pirate-withered-foxy",
-     "mangle",
-     "balloon-boy",
-     "withered-foxy",
-     "golden-freddy"
-    ],
-    "B": [
-     "freddy",
-     "rockin-bonnie",
-     "puppet",
-     "toy-chica"
-    ],
-    "C": [
-     "chica",
-     "toy-bonnie",
-     "withered-chica"
-    ],
-    "F": [
-     "toy-freddy",
-     "foxy"
-    ]
+    "OP": ["blighted-endo-freddy", "marionettes-puppeteer", "endo-02"],
+    "S": ["withered-bonnie", "plane-boy", "withered-golden-freddy", "shadow-freddy", "bonnie", "withered-freddy"],
+    "A": ["endo", "baker-toy-chica", "pirate-withered-foxy", "mangle", "balloon-boy", "withered-foxy", "golden-freddy"],
+    "B": ["freddy", "rockin-bonnie", "puppet", "toy-chica"],
+    "C": ["chica", "toy-bonnie", "withered-chica"],
+    "F": ["toy-freddy", "foxy"]
    }
   }
  ],
@@ -50,74 +19,33 @@
    "id": "starter",
    "title": "Top Starters",
    "subtitle": "Best Units Under $1,000",
-   "units": [
-    "endo-02",
-    "baker-toy-chica",
-    "pirate-withered-foxy",
-    "freddy",
-    "rockin-bonnie",
-    "chica",
-    "withered-chica",
-    "toy-freddy"
-   ],
+   "units": ["endo-02", "pirate-withered-foxy", "rockin-bonnie", "baker-toy-chica", "freddy", "chica", "toy-freddy", "withered-chica"],
    "mode": "starter"
   },
   {
    "id": "midgame",
    "title": "Top Midgames",
    "subtitle": "Best Units in the $1,000-$7,500 Range",
-   "units": [
-    "marionettes-puppeteer",
-    "withered-golden-freddy",
-    "bonnie",
-    "withered-freddy",
-    "balloon-boy",
-    "withered-foxy",
-    "toy-chica",
-    "golden-freddy"
-   ]
+   "units": ["marionettes-puppeteer", "withered-golden-freddy", "bonnie", "withered-freddy", "balloon-boy", "withered-foxy", "toy-chica", "golden-freddy"]
   },
   {
    "id": "endgame",
    "title": "Top Endgame",
    "subtitle": "Best Endgame Units",
-   "units": [
-    "blighted-endo-freddy",
-    "withered-bonnie",
-    "plane-boy",
-    "marionettes-puppeteer",
-    "withered-golden-freddy",
-    "shadow-freddy",
-    "bonnie",
-    "withered-freddy"
-   ]
+   "units": ["blighted-endo-freddy", "withered-bonnie", "plane-boy", "marionettes-puppeteer", "withered-golden-freddy", "shadow-freddy", "bonnie", "withered-freddy"]
   },
   {
    "id": "slow",
    "title": "Top Slowers",
    "subtitle": "Best units for slowing enemies",
    "mode": "slow",
-   "units": [
-    "black-ice-freddy",
-    "freddy-frostbear",
-    "paperpals",
-    "dark-frostbear"
-   ]
+   "units": ["black-ice-freddy", "freddy-frostbear", "paperpals", "dark-frostbear"]
   },
   {
    "id": "overall",
    "title": "Top Overall",
    "subtitle": "Best units in the game",
-   "units": [
-    "blighted-endo-freddy",
-    "marionettes-puppeteer",
-    "withered-golden-freddy",
-    "shadow-freddy",
-    "pirate-withered-foxy",
-    "withered-freddy",
-    "golden-freddy",
-    "rockin-bonnie"
-   ]
+   "units": ["blighted-endo-freddy", "marionettes-puppeteer", "withered-golden-freddy", "shadow-freddy", "pirate-withered-foxy", "withered-freddy", "golden-freddy", "rockin-bonnie"]
   }
  ]
 }
