@@ -5,7 +5,7 @@
 
 :root {
   --pink: #ff5fd2; --purple: #8b5cff; --accent: linear-gradient(90deg, #ff5fd2, #8b5cff);
-  --panel: rgba(12, 9, 24, 0.82); --panel2: rgba(255, 255, 255, 0.06);
+  --panel: rgba(18, 16, 28, 0.88); --panel2: rgba(255, 255, 255, 0.06);
   --line: rgba(255, 255, 255, 0.9); --soft: rgba(255, 255, 255, 0.16);
   --text: #fff; --dim: #b9b3d6; --good: #5dff9a; --bad: #ff6b7d;
   --r: 18px;
@@ -28,8 +28,7 @@ button, select, input { font: inherit; color: inherit; }
 /* ---------- top bar / tabs ---------- */
 .page-title { text-align: center; margin: 4px 0 14px; }
 .page-title h1 { margin: 0; font-size: clamp(28px, 5vw, 42px);
-  background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)); }
+  color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.6); }
 .page-title p { margin: 4px 0 0; color: var(--dim); font-weight: 700; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 16px; }
 .tab { font-family: 'Jua'; font-size: 17px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
@@ -80,7 +79,7 @@ a.ucard-wrap:hover .ucard { transform: translateY(-2px) scale(1.04); }
 .save-row { display: flex; justify-content: center; margin: 12px 0 0; gap: 10px; }
 
 /* tier list */
-.tier { display: flex; border: 2px solid #fff; border-radius: 16px; overflow: hidden; margin-bottom: 10px; background: rgba(8,6,16,.7); }
+.tier { display: flex; border: 2px solid #fff; border-radius: 16px; overflow: hidden; margin-bottom: 10px; background: rgba(22,20,32,.85); }
 .tier:last-child { margin-bottom: 0; }
 .tier-label { width: 96px; flex: none; display: flex; align-items: center; justify-content: center;
   background: transparent; border-right: 2px solid #fff; }
@@ -94,7 +93,7 @@ a.ucard-wrap:hover .ucard { transform: translateY(-2px) scale(1.04); }
 /* chart */
 .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .centry { display: flex; gap: 12px; align-items: center; border: 2px solid #fff; border-radius: 16px; padding: 10px;
-  background: rgba(8,6,16,.72); position: relative; }
+  background: rgba(22,20,32,.85); position: relative; }
 .rank { position: absolute; top: -2px; left: -2px; font-family: 'Jua'; font-size: 16px; min-width: 34px; text-align: center;
   padding: 2px 8px; border-radius: 14px 0 12px 0; background: #fff; color: #120c24; }
 .rank.r1 { background: linear-gradient(135deg,#fff3a6,#ffc93c); }
@@ -156,18 +155,18 @@ a.ucard-wrap:hover .ucard { transform: translateY(-2px) scale(1.04); }
 select, .num-in { width: 100%; padding: 9px 10px; border-radius: 12px; border: 2px solid var(--soft); background: #0d0a1a; }
 .lvls { display: flex; gap: 6px; flex-wrap: wrap; }
 
-table.up { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid #fff; border-radius: 14px; overflow: hidden; }
+table.up { width: 100%; background: rgba(22, 20, 32, 0.88); border-collapse: separate; border-spacing: 0; border: 2px solid #fff; border-radius: 14px; overflow: hidden; }
 table.up th, table.up td { padding: 8px 10px; text-align: center; white-space: nowrap; }
 table.up th { font-family: 'Jua'; font-weight: 400; font-size: 15px; background: rgba(255,255,255,.1); }
 table.up td { font-weight: 800; border-top: 1px solid var(--soft); }
 table.up tr.sel td { background: rgba(255,95,210,.14); }
 .tscroll { overflow-x: auto; margin-top: 14px; border-radius: 14px; }
-.textbox { background: var(--panel2); border: 2px solid var(--soft); border-radius: 14px; padding: 12px; margin-top: 12px; line-height: 1.45; }
+.textbox { background: rgba(22, 20, 32, 0.88); border: 2px solid var(--soft); border-radius: 14px; padding: 12px; margin-top: 12px; line-height: 1.45; }
 .textbox h3 { margin: 0 0 4px; font-size: 18px; }
 
 /* team builder */
 .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.slot { background: var(--panel2); border: 2px dashed var(--soft); border-radius: 16px; padding: 10px; min-height: 210px;
+.slot { background: rgba(255,255,255,.05); border: 2px dashed var(--soft); border-radius: 16px; padding: 10px; min-height: 210px;
   display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
 .slot.filled { border-style: solid; border-color: #fff; }
 .slot .add { flex: 1; width: 100%; display: grid; place-items: center; font-family: 'Jua'; font-size: 40px; color: var(--dim); cursor: pointer; background: none; border: 0; }
@@ -186,7 +185,7 @@ table.up tr.sel td { background: rgba(255,95,210,.14); }
 /* leaderboard */
 .lb { display: grid; gap: 8px; }
 .lbrow { display: grid; grid-template-columns: 44px 58px 1fr 140px; gap: 12px; align-items: center; padding: 8px 12px;
-  border: 2px solid var(--soft); border-radius: 14px; background: rgba(8,6,16,.75); text-decoration: none; }
+  border: 2px solid var(--soft); border-radius: 14px; background: rgba(22,20,32,.88); text-decoration: none; }
 .lbrow:hover { border-color: #fff; }
 .lbrow .pos { font-family: 'Jua'; font-size: 22px; text-align: center; }
 .lbrow .nm { font-family: 'Jua'; font-size: 19px; line-height: 1.1; }
