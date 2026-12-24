@@ -408,28 +408,32 @@
      "dmg": 100,
      "cd": 1.5,
      "rng": 15,
-     "type": "Explosion"
+     "type": "Circle AOE",
+     "size": "15"
     },
     {
      "cost": 30000,
      "dmg": 150,
      "cd": 1.25,
      "rng": 17,
-     "type": "Explosion"
+     "type": "Circle AOE",
+     "size": "15"
     },
     {
      "cost": 40000,
      "dmg": 200,
      "cd": 1.0,
      "rng": 20,
-     "type": "Explosion"
+     "type": "Circle AOE",
+     "size": "15"
     },
     {
      "cost": 50000,
      "dmg": 250,
      "cd": 0.75,
      "rng": 20,
-     "type": "Explosion"
+     "type": "Circle AOE",
+     "size": "15"
     }
    ],
    "passive": ""
@@ -725,7 +729,7 @@
      "dmg": 100,
      "cd": 3.0,
      "rng": 12,
-     "type": "Explosion",
+     "type": "Circle AOE",
      "size": "8"
     },
     {
@@ -733,7 +737,7 @@
      "dmg": 125,
      "cd": 3.0,
      "rng": 15,
-     "type": "Explosion",
+     "type": "Circle AOE",
      "size": "8"
     },
     {
@@ -741,7 +745,7 @@
      "dmg": 150,
      "cd": 2.0,
      "rng": 15,
-     "type": "Explosion",
+     "type": "Circle AOE",
      "size": "8"
     },
     {
@@ -749,7 +753,7 @@
      "dmg": 150,
      "cd": 1.5,
      "rng": 17,
-     "type": "Explosion",
+     "type": "Circle AOE",
      "size": "8"
     }
    ],
