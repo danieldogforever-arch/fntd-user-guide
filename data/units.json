@@ -109,13 +109,14 @@
     },
     {
      "cost": 50000,
-     "dmg": 40,
-     "cd": 0.05,
-     "rng": 25,
+     "dmg": 110,
+     "cd": 0.2,
+     "rng": 22,
      "type": "AOE"
     }
    ],
-   "passive": ""
+   "passive": "",
+   "outdated": "Stats for levels 1-3 haven't been updated after the cooldown change yet."
   },
   {
    "id": "bonnie",
@@ -154,7 +155,8 @@
      "type": "Single"
     }
    ],
-   "passive": ""
+   "passive": "",
+   "outdated": "These stats are from before the cooldown change (0.05s to 0.2s) and haven't been updated yet."
   },
   {
    "id": "chica",
@@ -521,29 +523,29 @@
    "levels": [
     {
      "cost": 25000,
-     "dmg": 35,
-     "cd": 0.05,
+     "dmg": 108,
+     "cd": 0.2,
      "rng": 25,
      "type": "Single"
     },
     {
      "cost": 40000,
-     "dmg": 45,
-     "cd": 0.05,
+     "dmg": 138,
+     "cd": 0.2,
      "rng": 30,
      "type": "Single"
     },
     {
      "cost": 70000,
-     "dmg": 60,
-     "cd": 0.05,
+     "dmg": 185,
+     "cd": 0.2,
      "rng": 35,
      "type": "Single"
     },
     {
      "cost": 100000,
-     "dmg": 65,
-     "cd": 0.05,
+     "dmg": 200,
+     "cd": 0.2,
      "rng": 40,
      "type": "Single"
     }
@@ -663,13 +665,14 @@
     },
     {
      "cost": 50000,
-     "dmg": 18,
-     "cd": 0.05,
+     "dmg": 60,
+     "cd": 0.3,
      "rng": 18,
      "type": "AOE"
     }
    ],
-   "passive": ""
+   "passive": "",
+   "outdated": "Stats for levels 1-3 haven't been updated after the cooldown change yet."
   },
   {
    "id": "toy-bonnie",
@@ -829,7 +832,8 @@
      "type": "Single"
     }
    ],
-   "passive": ""
+   "passive": "",
+   "outdated": "These stats are from before the cooldown change (0.05s to 0.2s) and haven't been updated yet."
   },
   {
    "id": "withered-chica",
@@ -946,7 +950,8 @@
      "type": "Single"
     }
    ],
-   "passive": ""
+   "passive": "",
+   "outdated": "These stats are from before the cooldown change (0.05s to 0.2s) and haven't been updated yet."
   },
   {
    "id": "withered-golden-freddy",

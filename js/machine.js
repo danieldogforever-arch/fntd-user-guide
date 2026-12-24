@@ -186,7 +186,8 @@
       <tbody>${rows}</tbody></table></div>`;
     const texts = ['passive', 'ability', 'notes'].filter((k) => u[k]).map((k) => `<div class="textbox"><h3>${k === 'passive' && u.passiveName ? 'Passive: ' + F.esc(u.passiveName) : k[0].toUpperCase() + k.slice(1)}</h3>${F.esc(u[k])}</div>`).join('');
 
-    el.innerHTML = `<div class="unit-view">${left}<div class="panel">${tiles}${opts}</div></div>${table}${texts}`;
+    const warn = u.outdated ? `<div class="textbox" style="border-color:rgba(255,200,90,.6)">⚠️ ${F.esc(u.outdated)}</div>` : '';
+    el.innerHTML = `<div class="unit-view">${left}<div class="panel">${tiles}${opts}</div></div>${warn}${table}${texts}`;
 
     $('shiny').onclick = () => { st.shiny = !st.shiny; drawUnit(); };
     $('lvls').onclick = (e) => { const c = e.target.closest('[data-lv]'); if (c) { st.lv = +c.dataset.lv; drawUnit(); } };
