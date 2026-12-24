@@ -128,35 +128,34 @@
    "levels": [
     {
      "cost": 7500,
-     "dmg": 10,
-     "cd": 0.05,
+     "dmg": 34.0,
+     "cd": 0.2,
      "rng": 18,
      "type": "Single"
     },
     {
      "cost": 15000,
-     "dmg": 15,
-     "cd": 0.05,
+     "dmg": 51.0,
+     "cd": 0.2,
      "rng": 20,
      "type": "Single"
     },
     {
      "cost": 25000,
-     "dmg": 20,
-     "cd": 0.05,
+     "dmg": 68.0,
+     "cd": 0.2,
      "rng": 23,
      "type": "Single"
     },
     {
      "cost": 35000,
-     "dmg": 25,
-     "cd": 0.05,
+     "dmg": 85.0,
+     "cd": 0.2,
      "rng": 26,
      "type": "Single"
     }
    ],
-   "passive": "",
-   "outdated": "These stats are from before the cooldown change (0.05s to 0.2s) and haven't been updated yet."
+   "passive": ""
   },
   {
    "id": "chica",
