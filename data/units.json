@@ -48,32 +48,36 @@
    "maxPlacements": 3,
    "levels": [
     {
-     "cost": 5000,
+     "cost": 4000,
      "dmg": 200,
      "cd": 4.0,
      "rng": 12,
-     "type": "Explosion"
+     "type": "Circle AOE",
+     "size": "15"
     },
     {
-     "cost": 8000,
+     "cost": 6000,
      "dmg": 250,
      "cd": 3.5,
      "rng": 15,
-     "type": "Explosion"
+     "type": "Circle AOE",
+     "size": "15"
     },
     {
-     "cost": 12000,
+     "cost": 9000,
      "dmg": 300,
      "cd": 3.0,
      "rng": 18,
-     "type": "Explosion"
+     "type": "Circle AOE",
+     "size": "15"
     },
     {
-     "cost": 20000,
+     "cost": 14000,
      "dmg": 350,
      "cd": 2.6,
      "rng": 25,
-     "type": "Explosion"
+     "type": "Circle AOE",
+     "size": "15"
     }
    ],
    "passive": ""
@@ -127,29 +131,29 @@
    "maxPlacements": 3,
    "levels": [
     {
-     "cost": 7500,
-     "dmg": 34.0,
-     "cd": 0.2,
+     "cost": 6000,
+     "dmg": 25,
+     "cd": 0.3,
      "rng": 18,
      "type": "Single"
     },
     {
-     "cost": 15000,
-     "dmg": 51.0,
-     "cd": 0.2,
-     "rng": 20,
+     "cost": 7000,
+     "dmg": 35,
+     "cd": 0.25,
+     "rng": 21,
      "type": "Single"
     },
     {
-     "cost": 25000,
-     "dmg": 68.0,
-     "cd": 0.2,
+     "cost": 9000,
+     "dmg": 45,
+     "cd": 0.25,
      "rng": 23,
      "type": "Single"
     },
     {
-     "cost": 35000,
-     "dmg": 85.0,
+     "cost": 12000,
+     "dmg": 60,
      "cd": 0.2,
      "rng": 26,
      "type": "Single"
@@ -404,7 +408,7 @@
    "maxPlacements": 2,
    "levels": [
     {
-     "cost": 12500,
+     "cost": 9000,
      "dmg": 100,
      "cd": 1.5,
      "rng": 15,
@@ -412,7 +416,7 @@
      "size": "15"
     },
     {
-     "cost": 30000,
+     "cost": 12000,
      "dmg": 150,
      "cd": 1.25,
      "rng": 17,
@@ -420,7 +424,7 @@
      "size": "15"
     },
     {
-     "cost": 40000,
+     "cost": 18000,
      "dmg": 200,
      "cd": 1.0,
      "rng": 20,
@@ -428,10 +432,10 @@
      "size": "15"
     },
     {
-     "cost": 50000,
-     "dmg": 250,
+     "cost": 29000,
+     "dmg": 275,
      "cd": 0.75,
-     "rng": 20,
+     "rng": 24,
      "type": "Circle AOE",
      "size": "15"
     }
@@ -526,31 +530,35 @@
    "levels": [
     {
      "cost": 25000,
-     "dmg": 108,
+     "dmg": 70,
      "cd": 0.2,
      "rng": 25,
-     "type": "Single"
+     "type": "Circle AOE",
+     "size": "5"
     },
     {
      "cost": 40000,
-     "dmg": 138,
+     "dmg": 85,
      "cd": 0.2,
      "rng": 30,
-     "type": "Single"
+     "type": "Circle AOE",
+     "size": "5"
     },
     {
      "cost": 70000,
-     "dmg": 185,
+     "dmg": 105,
      "cd": 0.2,
      "rng": 35,
-     "type": "Single"
+     "type": "Circle AOE",
+     "size": "5"
     },
     {
      "cost": 100000,
-     "dmg": 200,
+     "dmg": 135,
      "cd": 0.2,
      "rng": 40,
-     "type": "Single"
+     "type": "Circle AOE",
+     "size": "5"
     }
    ],
    "passive": ""
@@ -646,36 +654,39 @@
    "maxPlacements": 2,
    "levels": [
     {
-     "cost": 15000,
-     "dmg": 10,
-     "cd": 0.05,
-     "rng": 12,
-     "type": "AOE"
-    },
-    {
-     "cost": 25000,
-     "dmg": 12,
-     "cd": 0.05,
-     "rng": 14,
-     "type": "AOE"
-    },
-    {
-     "cost": 30000,
-     "dmg": 15,
-     "cd": 0.05,
-     "rng": 16,
-     "type": "AOE"
-    },
-    {
-     "cost": 50000,
-     "dmg": 60,
+     "cost": 10500,
+     "dmg": 35,
      "cd": 0.3,
-     "rng": 18,
-     "type": "AOE"
+     "rng": 15,
+     "type": "AOE",
+     "size": "Full"
+    },
+    {
+     "cost": 16000,
+     "dmg": 45,
+     "cd": 0.3,
+     "rng": 17,
+     "type": "AOE",
+     "size": "Full"
+    },
+    {
+     "cost": 24000,
+     "dmg": 55,
+     "cd": 0.3,
+     "rng": 20,
+     "type": "AOE",
+     "size": "Full"
+    },
+    {
+     "cost": 36000,
+     "dmg": 70,
+     "cd": 0.3,
+     "rng": 22,
+     "type": "AOE",
+     "size": "Full"
     }
    ],
-   "passive": "",
-   "outdated": "Stats for levels 1-3 haven't been updated after the cooldown change yet."
+   "passive": ""
   },
   {
    "id": "toy-bonnie",
@@ -807,36 +818,35 @@
    "maxPlacements": 2,
    "levels": [
     {
-     "cost": 20000,
+     "cost": 15000,
      "dmg": 85,
      "cd": 0.2,
      "rng": 22,
      "type": "Single"
     },
     {
-     "cost": 35000,
-     "dmg": 102,
+     "cost": 20000,
+     "dmg": 120,
+     "cd": 0.2,
+     "rng": 24,
+     "type": "Single"
+    },
+    {
+     "cost": 30000,
+     "dmg": 160,
      "cd": 0.2,
      "rng": 26,
      "type": "Single"
     },
     {
-     "cost": 50000,
-     "dmg": 136,
-     "cd": 0.2,
-     "rng": 28,
-     "type": "Single"
-    },
-    {
-     "cost": 70000,
-     "dmg": 170,
+     "cost": 45000,
+     "dmg": 185,
      "cd": 0.2,
      "rng": 30,
      "type": "Single"
     }
    ],
-   "passive": "",
-   "outdated": "Levels 2 and 3 are estimates. Levels 1 and 4 are confirmed."
+   "passive": ""
   },
   {
    "id": "withered-chica",
@@ -1005,29 +1015,29 @@
    "levels": [
     {
      "cost": 700,
-     "dmg": 40,
+     "dmg": 30,
      "cd": 1,
      "rng": 11,
      "type": "Single"
     },
     {
      "cost": 900,
-     "dmg": 55,
+     "dmg": 40,
      "cd": 0.9,
      "rng": 13,
      "type": "Single"
     },
     {
      "cost": 1400,
-     "dmg": 70,
+     "dmg": 55,
      "cd": 0.8,
      "rng": 14,
      "type": "Single"
     },
     {
      "cost": 2000,
-     "dmg": 90,
-     "cd": 0.6,
+     "dmg": 70,
+     "cd": 0.7,
      "rng": 16,
      "type": "Single"
     }
@@ -1083,34 +1093,34 @@
    "rarity": "Secret",
    "category": "Endgame",
    "booster": false,
-   "maxPlacements": 2,
+   "maxPlacements": 3,
    "levels": [
     {
-     "cost": 14500,
-     "dmg": 55,
+     "cost": 13000,
+     "dmg": 58,
      "cd": 0.2,
-     "rng": 20,
+     "rng": 10,
      "type": "Single"
     },
     {
-     "cost": 20000,
+     "cost": 16000,
      "dmg": 75,
      "cd": 0.2,
-     "rng": 22,
+     "rng": 11,
+     "type": "Single"
+    },
+    {
+     "cost": 22000,
+     "dmg": 95,
+     "cd": 0.2,
+     "rng": 13,
      "type": "Single"
     },
     {
      "cost": 30000,
-     "dmg": 95,
+     "dmg": 126,
      "cd": 0.2,
-     "rng": 25,
-     "type": "Single"
-    },
-    {
-     "cost": 40000,
-     "dmg": 120,
-     "cd": 0.2,
-     "rng": 27,
+     "rng": 15,
      "type": "Single"
     }
    ],
@@ -1130,7 +1140,7 @@
      "cd": 1,
      "rng": 20,
      "type": "Cone AOE",
-     "size": "50"
+     "size": "35"
     },
     {
      "cost": 12000,
@@ -1138,7 +1148,7 @@
      "cd": 1,
      "rng": 22,
      "type": "Cone AOE",
-     "size": "50"
+     "size": "35"
     },
     {
      "cost": 17500,
@@ -1146,7 +1156,7 @@
      "cd": 0.95,
      "rng": 24,
      "type": "Cone AOE",
-     "size": "50"
+     "size": "35"
     },
     {
      "cost": 25000,
@@ -1154,13 +1164,13 @@
      "cd": 0.9,
      "rng": 26,
      "type": "Cone AOE",
-     "size": "50"
+     "size": "35"
     }
    ],
-   "passive": "Attacks slow enemies by 20% for 1 second.",
+   "passive": "Attacks slow enemies by 10% for 1 second.",
    "passiveName": "Slow",
    "slow": {
-    "pct": 20,
+    "pct": 10,
     "dur": 1
    }
   },
@@ -1217,7 +1227,7 @@
    "levels": [
     {
      "cost": 2500,
-     "dmg": 90,
+     "dmg": 95,
      "cd": 1,
      "rng": 20,
      "type": "Line AOE",
@@ -1241,17 +1251,17 @@
     },
     {
      "cost": 12000,
-     "dmg": 200,
+     "dmg": 210,
      "cd": 0.8,
      "rng": 25,
      "type": "Line AOE",
      "size": "5"
     }
    ],
-   "passive": "Attacks slow enemies by 20% for 2 seconds.",
+   "passive": "Attacks slow enemies by 10% for 2 seconds.",
    "passiveName": "Icicles",
    "slow": {
-    "pct": 20,
+    "pct": 10,
     "dur": 2
    }
   },
@@ -1269,7 +1279,7 @@
      "cd": 1,
      "rng": 18,
      "type": "Support",
-     "buffRng": 1.08
+     "buffRng": 1.06
     },
     {
      "cost": 2000,
@@ -1277,23 +1287,23 @@
      "cd": 1,
      "rng": 20,
      "type": "Support",
-     "buffRng": 1.1
-    },
-    {
-     "cost": 3000,
-     "dmg": 0,
-     "cd": 1,
-     "rng": 22,
-     "type": "Support",
      "buffRng": 1.12
     },
     {
-     "cost": 4000,
+     "cost": 3500,
      "dmg": 0,
      "cd": 1,
-     "rng": 24,
+     "rng": 23,
      "type": "Support",
-     "buffRng": 1.15
+     "buffRng": 1.18
+    },
+    {
+     "cost": 5000,
+     "dmg": 0,
+     "cd": 1,
+     "rng": 25,
+     "type": "Support",
+     "buffRng": 1.25
     }
    ],
    "passive": ""
@@ -1302,47 +1312,47 @@
    "id": "dark-frostbear",
    "name": "Dark Frostbear",
    "rarity": "Secret",
-   "category": "Midgame",
+   "category": "Starter",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
     {
-     "cost": 1500,
-     "dmg": 60,
+     "cost": 500,
+     "dmg": 55,
      "cd": 1.2,
-     "rng": 20,
+     "rng": 16,
      "type": "Cone AOE",
-     "size": "65"
+     "size": "40"
     },
     {
-     "cost": 2500,
-     "dmg": 70,
-     "cd": 1.1,
-     "rng": 22,
-     "type": "Cone AOE",
-     "size": "65"
-    },
-    {
-     "cost": 4000,
+     "cost": 1250,
      "dmg": 80,
-     "cd": 1,
-     "rng": 24,
+     "cd": 1.1,
+     "rng": 17,
      "type": "Cone AOE",
-     "size": "65"
+     "size": "40"
     },
     {
-     "cost": 6000,
-     "dmg": 90,
+     "cost": 2750,
+     "dmg": 100,
      "cd": 1,
-     "rng": 25,
+     "rng": 19,
      "type": "Cone AOE",
-     "size": "65"
+     "size": "40"
+    },
+    {
+     "cost": 5000,
+     "dmg": 135,
+     "cd": 1,
+     "rng": 21,
+     "type": "Cone AOE",
+     "size": "40"
     }
    ],
-   "passive": "Attacks slow enemies by 15% for 1 second.",
-   "passiveName": "Slow",
+   "passive": "Attacks slow enemies by 12% for 1 second.",
+   "passiveName": "Icicles",
    "slow": {
-    "pct": 15,
+    "pct": 12,
     "dur": 1
    }
   },
@@ -1356,16 +1366,16 @@
    "levels": [
     {
      "cost": 30000,
-     "dmg": 550,
+     "dmg": 625,
      "cd": 3,
      "rng": 22,
      "type": "Cone AOE",
      "size": "90"
     },
     {
-     "cost": 40000,
+     "cost": 35000,
      "dmg": 700,
-     "cd": 2.75,
+     "cd": 3,
      "rng": 24,
      "type": "Cone AOE",
      "size": "90"
@@ -1373,14 +1383,14 @@
     {
      "cost": 45000,
      "dmg": 850,
-     "cd": 2.5,
+     "cd": 2.75,
      "rng": 26,
      "type": "Cone AOE",
      "size": "90"
     },
     {
      "cost": 50000,
-     "dmg": 1000,
+     "dmg": 1150,
      "cd": 2.5,
      "rng": 28,
      "type": "Cone AOE",
@@ -1388,7 +1398,7 @@
     }
    ],
    "passive": "Attacks slow enemies by 25% for 1.5 seconds.",
-   "passiveName": "Slow",
+   "passiveName": "Glacial Chill",
    "slow": {
     "pct": 25,
     "dur": 1.5
