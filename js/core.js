@@ -27,7 +27,7 @@
     if (!L.size) return L.type || '';
     return L.size === 'Full' ? 'Full ' + L.type : L.type + ' ' + L.size;
   };
-  F.slowText = (u) => (u && u.slow ? u.slow.pct + '% for ' + u.slow.dur + 's' : '');
+  F.slowText = (u) => (u && u.slow ? (u.slow.text || u.slow.pct + '% for ' + u.slow.dur + 's') : '');
   F.placeCost = (u) => (F.hasStats(u) ? u.levels[0].cost : null);
   F.totalCost = (u) => (F.hasStats(u) ? u.levels.reduce((a, l) => a + (l.cost || 0), 0) : null);
 

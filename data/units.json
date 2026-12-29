@@ -1492,7 +1492,13 @@
      "size": "20"
     }
    ],
-   "passive": ""
+   "passive": "Enemies around Bouncer are slowed by 5% to 20% depending on how close they get. The slow starts at 5% at the edge of its range and goes up by 5% for every 15% of its range an enemy moves in, up to 20%.",
+   "passiveName": "Freezing Point",
+   "slow": {
+    "pct": 20,
+    "min": 5,
+    "text": "5-20% (stronger up close)"
+   }
   },
   {
    "id": "winter-soldier-bonnie",
