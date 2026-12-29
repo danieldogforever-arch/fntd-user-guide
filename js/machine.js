@@ -208,6 +208,8 @@
   const saveTeam = () => { try { localStorage.setItem('fntd_team', JSON.stringify(team)); } catch (e) {} };
 
   function renderTeam() {
+    document.querySelectorAll('#tmode [data-mode]').forEach((c) => c.classList.toggle('on', c.dataset.mode === teamMode));
+    $('tmodeHint').textContent = teamMode === 'endless' ? 'A starter or midgame unit can start the run.' : 'Needs a starter unit (under $1,000).';
     const calc = F.teamCalc(team);
     const rowOf = (m) => calc.rows.find((r) => r.m === m);
     $('slots').innerHTML = team.map((m, i) => {
@@ -232,7 +234,16 @@
   // AOE units are kept for crowd control, so we never suggest swapping them out
   const isAoe = (u) => (F.game.aoeTypes || []).map((t) => t.toLowerCase()).includes(F.typeOf(u).toLowerCase()) && !F.isSupport(u);
   // Every team needs a starter: the only starter on a team can only be swapped for another starter
-  const isStarter = (u) => u && u.category === 'Starter';
+  let teamMode = 'story';
+  try { teamMode = localStorage.getItem('fntd_team_mode') || 'story'; } catch (e) {}
+  // Story needs a starter; in Endless a midgame unit can open the game too
+  const isStarter = (u) => u && (u.category === 'Starter' || (teamMode === 'endless' && u.category === 'Midgame'));
+  const earlyWord = () => (teamMode === 'endless' ? 'starter or midgame unit' : 'starter unit');
+  $('tmode').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-mode]'); if (!c) return;
+    teamMode = c.dataset.mode; try { localStorage.setItem('fntd_team_mode', teamMode); } catch (err) {}
+    renderTeam();
+  });
   const starterCount = (t) => t.filter((m) => m && isStarter(F.byId[m.id])).length;
   const lockedStarter = (t, idx) => t[idx] && isStarter(F.byId[t[idx].id]) && starterCount(t) === 1;
   function bestSwap(t, idx, onlyStarters) {
@@ -260,10 +271,10 @@
     if (empty >= 0) {
       const s = bestSwap(team, empty, noStarter);
       if (s) out.push({ k: noStarter ? 'warn' : 'info', t: noStarter
-        ? `Your team has no starter unit. Every team needs one to get going. ${b(s.u.name)} is the best starter for your empty slot (+${F.num(s.v - cur)} team DPS).`
+        ? `Your team has no ${earlyWord()}. Every ${teamMode === 'endless' ? 'Endless' : 'Story'} team needs one to get going. ${b(s.u.name)} is the best one for your empty slot (+${F.num(s.v - cur)} team DPS).`
         : `You have an empty slot. ${b(s.u.name)} would add the most: +${F.num(s.v - cur)} team DPS.` });
     } else if (noStarter) {
-      out.push({ k: 'warn', t: 'Your team has no starter unit. Every team needs one to get going, so swap one in.' });
+      out.push({ k: 'warn', t: `Your team has no ${earlyWord()}. Every ${teamMode === 'endless' ? 'Endless' : 'Story'} team needs one to get going, so swap one in.` });
     }
     // boosters on the team: worth the slot?
     filled.forEach((i) => {
@@ -292,7 +303,7 @@
       const weak = dmgRows.reduce((a, r) => (r.s.total < a.s.total ? r : a));
       const i = team.indexOf(weak.m); const s = bestSwap(team, i);
       if (s && s.v > cur && !F.isBooster(s.u)) out.push({ k: 'info', t: lockedStarter(team, i)
-        ? `${b(weak.u.name)} is your only starter. If you want a stronger one, ${b(s.u.name)} gives +${F.num(s.v - cur)} team DPS.`
+        ? `${b(weak.u.name)} is your only ${teamMode === 'endless' ? 'early unit' : 'starter'}. If you want a stronger one, ${b(s.u.name)} gives +${F.num(s.v - cur)} team DPS.`
         : `${b(weak.u.name)} is your weakest single-target unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} team DPS.` });
     }
     // coverage
