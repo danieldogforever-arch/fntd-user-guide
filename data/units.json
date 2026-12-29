@@ -939,36 +939,36 @@
    "maxPlacements": 3,
    "levels": [
     {
-     "cost": 5000,
-     "dmg": 14,
-     "cd": 0.05,
+     "cost": 7000,
+     "dmg": 48,
+     "cd": 0.2,
      "rng": 15,
      "type": "Single"
     },
     {
-     "cost": 10000,
-     "dmg": 18,
-     "cd": 0.05,
-     "rng": 15,
+     "cost": 11000,
+     "dmg": 62,
+     "cd": 0.2,
+     "rng": 17,
      "type": "Single"
     },
     {
-     "cost": 15000,
-     "dmg": 25,
-     "cd": 0.05,
-     "rng": 20,
+     "cost": 20000,
+     "dmg": 85,
+     "cd": 0.2,
+     "rng": 19,
      "type": "Single"
     },
     {
-     "cost": 25000,
-     "dmg": 30,
-     "cd": 0.05,
-     "rng": 20,
+     "cost": 31000,
+     "dmg": 102,
+     "cd": 0.2,
+     "rng": 22,
      "type": "Single"
     }
    ],
    "passive": "",
-   "outdated": "These stats are from before the cooldown change (0.05s to 0.2s) and haven't been updated yet."
+   "outdated": "Levels 2 and 3 damage are estimates. Levels 1 and 4 are confirmed."
   },
   {
    "id": "withered-golden-freddy",
