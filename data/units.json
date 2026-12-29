@@ -1548,7 +1548,11 @@
      "size": "5"
     }
    ],
-   "passive": ""
+   "passive": "Attacks stun enemies for 0.3 seconds.",
+   "passiveName": "Stun",
+   "stun": {
+    "dur": 0.3
+   }
   },
   {
    "id": "present-boy",

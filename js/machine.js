@@ -121,6 +121,7 @@
       u.category ? `<span class="pill">${u.category}</span>` : '',
       F.isBooster(u) ? '<span class="pill boost">Booster</span>' : '',
       u.slow ? '<span class="pill slow">Slow</span>' : '',
+      u.stun ? '<span class="pill" style="color:#ffd27a;border-color:rgba(255,210,122,.5)">Stun</span>' : '',
     ].join('');
     const left = `<div><div class="bigcard">${F.card(u, { link: false, size: 300 })}
         <button class="shiny-btn ${st.shiny ? 'on' : ''}" id="shiny" title="Shiny: +${F.game.shinyBonus * 100}% ${F.isBooster(u) ? 'boost' : 'damage'}">${SPARK}</button></div>
@@ -155,6 +156,7 @@
       <div class="tile"><div class="k">Range</div><div class="v ${cls('rng')}">${F.num(s.rng, 1)}</div></div>
       <div class="tile"><div class="k">Placements</div><div class="v">${s.placements}</div></div>
       <div class="tile"><div class="k">Placement DPS (Lv 1, all)</div><div class="v">${F.num(F.stats(u, 0, o).total)}</div></div>
+      ${u.stun ? `<div class="tile"><div class="k">Stun</div><div class="v" style="color:#ffd27a">${u.stun.dur}s</div></div>` : ''}
       ${u.slow ? `<div class="tile"><div class="k">Slow</div><div class="v" style="color:#8fd8ff">${F.esc(F.slowText(u))}</div></div>` : ''}
       <div class="tile"><div class="k">Placement cost</div><div class="v" style="color:#ffe27a">${F.money(F.placeCost(u))}</div></div>
       <div class="tile"><div class="k">Cost to max (1 unit)</div><div class="v" style="color:#ffe27a">${F.money(F.totalCost(u))}</div></div>
