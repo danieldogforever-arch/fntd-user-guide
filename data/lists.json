@@ -5,56 +5,12 @@
    "title": "Overall Tier List",
    "subtitle": "FNTD Legacy",
    "tiers": {
-    "OP": [
-     "black-ice-freddy",
-     "withered-golden-freddy",
-     "endo-02"
-    ],
-    "S": [
-     "paperpals",
-     "plane-boy",
-     "rockin-bonnie",
-     "freddy-frostbear",
-     "blighted-endo-freddy",
-     "frostborn-captain-foxy",
-     "marionettes-puppeteer",
-     "nutcracker-chica",
-     "winter-soldier-bonnie",
-     "withered-freddy",
-     "endo",
-     "withered-bonnie"
-    ],
-    "A": [
-     "reindeer-withered-bonnie",
-     "bonnie",
-     "bouncer",
-     "puppet",
-     "pirate-withered-foxy",
-     "endo-0tree",
-     "toy-bonnie",
-     "golden-freddy",
-     "withered-foxy"
-    ],
-    "B": [
-     "shadow-freddy",
-     "mangle",
-     "baker-toy-chica",
-     "festive-withered-foxy",
-     "balloon-boy",
-     "present-boy",
-     "withered-chica",
-     "freddy"
-    ],
-    "C": [
-     "paper-elves",
-     "dark-frostbear",
-     "toy-freddy",
-     "toy-chica",
-     "chica"
-    ],
-    "F": [
-     "foxy"
-    ]
+    "OP": ["black-ice-freddy", "endo-02"],
+    "S": ["winter-soldier-bonnie", "bouncer", "marionettes-puppeteer", "plane-boy", "blighted-endo-freddy", "nutcracker-chica", "withered-golden-freddy", "withered-bonnie", "rockin-bonnie", "frostborn-captain-foxy", "withered-freddy", "endo", "endo-0tree"],
+    "A": ["freddy-frostbear", "dark-frostbear", "paperpals", "reindeer-withered-bonnie", "bonnie", "puppet", "pirate-withered-foxy", "toy-bonnie", "golden-freddy", "withered-foxy"],
+    "B": ["shadow-freddy", "mangle", "baker-toy-chica", "festive-withered-foxy", "balloon-boy", "present-boy", "withered-chica", "freddy"],
+    "C": ["paper-elves", "toy-freddy", "toy-chica", "chica"],
+    "F": ["foxy"]
    }
   }
  ],
@@ -63,74 +19,33 @@
    "id": "starter",
    "title": "Top Starters",
    "subtitle": "Best Units Under $1,000",
-   "units": [
-    "endo-02",
-    "rockin-bonnie",
-    "pirate-withered-foxy",
-    "baker-toy-chica",
-    "withered-chica",
-    "festive-withered-foxy",
-    "freddy",
-    "toy-freddy"
-   ],
+   "units": ["endo-02", "rockin-bonnie", "dark-frostbear", "pirate-withered-foxy", "baker-toy-chica", "withered-chica", "festive-withered-foxy", "freddy"],
    "mode": "starter"
   },
   {
    "id": "midgame",
    "title": "Top Midgames",
    "subtitle": "Best Units in the $1,000-$7,500 Range",
-   "units": [
-    "withered-golden-freddy",
-    "nutcracker-chica",
-    "winter-soldier-bonnie",
-    "freddy-frostbear",
-    "withered-freddy",
-    "bonnie",
-    "bouncer",
-    "golden-freddy"
-   ]
+   "units": ["nutcracker-chica", "winter-soldier-bonnie", "bouncer", "withered-golden-freddy", "freddy-frostbear", "withered-freddy", "bonnie", "golden-freddy"]
   },
   {
    "id": "endgame",
    "title": "Top Endgame",
    "subtitle": "Best Endgame Units",
-   "units": [
-    "plane-boy",
-    "withered-golden-freddy",
-    "black-ice-freddy",
-    "blighted-endo-freddy",
-    "frostborn-captain-foxy",
-    "marionettes-puppeteer",
-    "withered-bonnie",
-    "paperpals"
-   ]
+   "units": ["withered-golden-freddy", "marionettes-puppeteer", "plane-boy", "black-ice-freddy", "blighted-endo-freddy", "withered-bonnie", "bouncer", "frostborn-captain-foxy"]
   },
   {
    "id": "slow",
    "title": "Top Slowers",
    "subtitle": "Best units for slowing enemies",
    "mode": "slow",
-   "units": [
-    "black-ice-freddy",
-    "paperpals",
-    "freddy-frostbear",
-    "dark-frostbear"
-   ]
+   "units": ["black-ice-freddy", "endo-02", "winter-soldier-bonnie", "nutcracker-chica", "frostborn-captain-foxy"]
   },
   {
    "id": "overall",
    "title": "Top Overall",
    "subtitle": "Best units in the game",
-   "units": [
-    "black-ice-freddy",
-    "withered-golden-freddy",
-    "endo-02",
-    "paperpals",
-    "plane-boy",
-    "rockin-bonnie",
-    "freddy-frostbear",
-    "blighted-endo-freddy"
-   ]
+   "units": ["black-ice-freddy", "endo-02", "winter-soldier-bonnie", "bouncer", "marionettes-puppeteer", "plane-boy", "blighted-endo-freddy", "nutcracker-chica"]
   }
  ]
 }
