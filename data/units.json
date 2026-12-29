@@ -1511,12 +1511,12 @@
    "id": "winter-soldier-bonnie",
    "name": "Winter Soldier Bonnie",
    "rarity": "Secret",
-   "category": "Midgame",
+   "category": "Endgame",
    "booster": false,
    "maxPlacements": 2,
    "levels": [
     {
-     "cost": 7500,
+     "cost": 10000,
      "dmg": 500,
      "cd": 2.5,
      "rng": 20,
