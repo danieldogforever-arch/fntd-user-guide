@@ -27,7 +27,10 @@
     <div class="panel">
       <div class="row" id="tmode" style="margin-bottom:12px"><span class="jua muted">Mode</span>
         <span class="chip" data-mode="story">Story</span><span class="chip" data-mode="endless">Endless</span>
-        <span class="muted" id="tmodeHint" style="font-size:13px"></span></div>
+        <span class="muted" id="tmodeHint" style="font-size:13px"></span>
+        <span class="jua muted" style="margin-left:auto">AOE hits</span>
+        <select id="aoeHits" style="width:auto;padding:5px 8px" title="How many enemies an AOE unit usually hits, used for suggestions">
+          <option value="1">1 enemy</option><option value="2" selected>2 enemies</option><option value="3">3 enemies</option><option value="4">4 enemies</option></select></div>
       <div class="slots" id="slots"></div>
       <div class="picker" id="picker" hidden>
         <div class="row"><div class="searchbox"><input id="pq" placeholder="Pick a unit for this slot…" autocomplete="off"></div>
@@ -37,7 +40,7 @@
       <div class="team-total" id="ttotal"></div>
       <h2 style="margin:6px 0 8px">Suggestions</h2>
       <div class="sugg" id="tsugg"></div>
-      <p class="muted" style="font-size:13px;margin:12px 0 0">Team DPS uses every unit at max level with all placements down. Boosters apply automatically to every other unit (only the highest damage boost and the highest speed boost count). Assumes every unit is in range of the boosters.</p>
+      <p class="muted" style="font-size:13px;margin:12px 0 0">Team DPS uses every unit at max level with all placements down. Boosters apply automatically to every other unit (only the highest damage boost and the highest speed boost count). Assumes every unit is in range of the boosters. Suggestions use crowd DPS, which counts AOE units as hitting more than one enemy (set with "AOE hits"), so boosting your crowd control is worth more.</p>
     </div>
   </section>
 </div>

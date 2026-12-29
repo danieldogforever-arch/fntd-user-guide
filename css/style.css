@@ -174,7 +174,7 @@ table.up tr.sel td { background: rgba(255,95,210,.14); }
 .slot .sdps { font-family: 'Jua'; font-size: 18px; }
 .slot select { padding: 5px 6px; font-size: 13px; }
 .slot .mini-shiny { font-size: 12px; font-weight: 800; display: flex; gap: 5px; align-items: center; cursor: pointer; }
-.team-total { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.team-total { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
 .sugg { display: grid; gap: 8px; }
 .sg { display: flex; gap: 10px; align-items: flex-start; background: var(--panel2); border: 2px solid var(--soft); border-radius: 14px; padding: 10px 12px; line-height: 1.4; }
 .sg .ic { font-size: 18px; }

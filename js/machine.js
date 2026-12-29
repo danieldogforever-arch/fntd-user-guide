@@ -225,12 +225,19 @@
     }).join('');
     const placed = calc.rows.reduce((a, r) => a + (r.s ? r.s.placements : 0), 0);
     $('ttotal').innerHTML = `<div class="tile hi"><div class="k">Total team DPS</div><div class="v">${F.num(calc.total)}</div></div>
+      <div class="tile" title="AOE units counted as hitting ${aoeHits} enemies"><div class="k">Crowd DPS (AOE ×${aoeHits})</div><div class="v">${F.num(crowdOf(calc))}</div></div>
       <div class="tile"><div class="k">Units placed</div><div class="v">${placed}</div></div>
       <div class="tile"><div class="k">Cost to max everything</div><div class="v" style="color:#ffe27a">${F.money(calc.cost)}</div></div>`;
     $('tsugg').innerHTML = suggestions(calc).map((s) => `<div class="sg ${s.k}"><span class="ic">${s.k === 'good' ? '✅' : s.k === 'warn' ? '⚠️' : '💡'}</span><span>${s.t}</span></div>`).join('');
   }
 
-  const totalOf = (t) => F.teamCalc(t).total;
+  let aoeHits = 2;
+  try { aoeHits = +(localStorage.getItem('fntd_aoe_hits') || 2); } catch (e) {}
+  $('aoeHits').value = String(aoeHits);
+  $('aoeHits').onchange = (e) => { aoeHits = +e.target.value; try { localStorage.setItem('fntd_aoe_hits', aoeHits); } catch (err) {} renderTeam(); };
+  // Crowd DPS: AOE units count as hitting several enemies, so boosts on them are worth more
+  const crowdOf = (calc) => calc.rows.reduce((a, r) => a + (r.s ? r.s.total * (isAoe(r.u) ? aoeHits : 1) : 0), 0);
+  const totalOf = (t) => crowdOf(F.teamCalc(t));
   // AOE units are kept for crowd control, so we never suggest swapping them out
   const isAoe = (u) => (F.game.aoeTypes || []).map((t) => t.toLowerCase()).includes(F.typeOf(u).toLowerCase()) && !F.isSupport(u);
   // Every team needs a starter: the only starter on a team can only be swapped for another starter
@@ -260,7 +267,7 @@
     return best;
   }
   function suggestions(calc) {
-    const out = []; const cur = calc.total; const b = (s) => `<b>${F.esc(s)}</b>`;
+    const out = []; const cur = crowdOf(calc); const b = (s) => `<b>${F.esc(s)}</b>`;
     const filled = team.map((m, i) => (m ? i : -1)).filter((i) => i >= 0);
     if (!filled.length) return [{ k: 'info', t: 'Add units to the slots above to see your team DPS and tips.' }];
 
@@ -271,8 +278,8 @@
     if (empty >= 0) {
       const s = bestSwap(team, empty, noStarter);
       if (s) out.push({ k: noStarter ? 'warn' : 'info', t: noStarter
-        ? `Your team has no ${earlyWord()}. Every ${teamMode === 'endless' ? 'Endless' : 'Story'} team needs one to get going. ${b(s.u.name)} is the best one for your empty slot (+${F.num(s.v - cur)} team DPS).`
-        : `You have an empty slot. ${b(s.u.name)} would add the most: +${F.num(s.v - cur)} team DPS.` });
+        ? `Your team has no ${earlyWord()}. Every ${teamMode === 'endless' ? 'Endless' : 'Story'} team needs one to get going. ${b(s.u.name)} is the best one for your empty slot (+${F.num(s.v - cur)} crowd DPS).`
+        : `You have an empty slot. ${b(s.u.name)} would add the most: +${F.num(s.v - cur)} crowd DPS.` });
     } else if (noStarter) {
       out.push({ k: 'warn', t: `Your team has no ${earlyWord()}. Every ${teamMode === 'endless' ? 'Endless' : 'Story'} team needs one to get going, so swap one in.` });
     }
@@ -295,7 +302,7 @@
         if (team.some((x) => x && x.id === bu.id)) return;
         const v = totalOf(t2); if (!best || v > best.v) best = { bu, i, v };
       }));
-      if (best && best.v > cur) out.push({ k: 'info', t: `Try ${b(best.bu.name)} ${team[best.i] ? 'instead of ' + b(F.byId[team[best.i].id].name) : 'in the empty slot'}: +${F.num(best.v - cur)} team DPS from its boost.` });
+      if (best && best.v > cur) out.push({ k: 'info', t: `Try ${b(best.bu.name)} ${team[best.i] ? 'instead of ' + b(F.byId[team[best.i].id].name) : 'in the empty slot'}: +${F.num(best.v - cur)} crowd DPS from its boost.` });
     }
     // weakest damage unit
     const dmgRows = calc.rows.filter((r) => r.s && !F.isBooster(r.u) && !isAoe(r.u));
@@ -303,8 +310,8 @@
       const weak = dmgRows.reduce((a, r) => (r.s.total < a.s.total ? r : a));
       const i = team.indexOf(weak.m); const s = bestSwap(team, i);
       if (s && s.v > cur && !F.isBooster(s.u)) out.push({ k: 'info', t: lockedStarter(team, i)
-        ? `${b(weak.u.name)} is your only ${teamMode === 'endless' ? 'early unit' : 'starter'}. If you want a stronger one, ${b(s.u.name)} gives +${F.num(s.v - cur)} team DPS.`
-        : `${b(weak.u.name)} is your weakest single-target unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} team DPS.` });
+        ? `${b(weak.u.name)} is your only ${teamMode === 'endless' ? 'early unit' : 'starter'}. If you want a stronger one, ${b(s.u.name)} gives +${F.num(s.v - cur)} crowd DPS.`
+        : `${b(weak.u.name)} is your weakest single-target unit. ${b(s.u.name)} in its place gives +${F.num(s.v - cur)} crowd DPS.` });
     }
     // coverage
     const aoe = (F.game.aoeTypes || []).map((t) => t.toLowerCase());
