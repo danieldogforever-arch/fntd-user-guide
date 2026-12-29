@@ -66,6 +66,8 @@
             <div class="cstat big" style="grid-column:span 2">Boost<b>${F.buffText(buff)}</b></div>
             <div class="cstat">Placements<b>${s.placements}</b></div>
             <div class="cstat">Range<b>${F.num(s.rng, 1)}</b></div>
+            <div class="cstat">Cooldown<b>${F.cd(s.cd)}</b></div>
+            <div class="cstat">Cost to max<b>${F.money(F.totalCost(u) * s.placements)}</b></div>
           </div>`
         : s
         ? `<div class="cstats">

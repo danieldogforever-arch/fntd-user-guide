@@ -252,7 +252,7 @@
      "dmg": 0,
      "cd": 1.0,
      "rng": 15,
-     "type": "Single",
+     "type": "Support",
      "buffDmg": 1.06
     },
     {
@@ -260,7 +260,7 @@
      "dmg": 0,
      "cd": 1.0,
      "rng": 15,
-     "type": "Single",
+     "type": "Support",
      "buffDmg": 1.12
     },
     {
@@ -268,7 +268,7 @@
      "dmg": 0,
      "cd": 1.0,
      "rng": 15,
-     "type": "Single",
+     "type": "Support",
      "buffDmg": 1.18
     },
     {
@@ -276,7 +276,7 @@
      "dmg": 0,
      "cd": 1.0,
      "rng": 15,
-     "type": "Single",
+     "type": "Support",
      "buffDmg": 1.24
     }
    ],

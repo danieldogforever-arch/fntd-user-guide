@@ -119,6 +119,16 @@
    ]
   },
   {
+   "id": "booster",
+   "title": "Top Boosters",
+   "subtitle": "Best units for boosting your team",
+   "mode": "booster",
+   "units": [
+    "endo",
+    "endo-0tree"
+   ]
+  },
+  {
    "id": "overall",
    "title": "Top Overall",
    "subtitle": "Best units in the game",
