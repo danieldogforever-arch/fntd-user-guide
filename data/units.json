@@ -1449,7 +1449,14 @@
      "size": "10"
     }
    ],
-   "passive": ""
+   "passive": "Hits slow an enemy for 2 seconds: 5%, plus 1% for every second it has been in range, up to 20%.",
+   "passiveName": "Glacial Sting",
+   "slow": {
+    "pct": 20,
+    "min": 5,
+    "dur": 2,
+    "text": "5-20% for 2s (builds over time)"
+   }
   },
   {
    "id": "bouncer",
