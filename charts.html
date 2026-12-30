@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FNTD Tier Lists &amp; Charts</title>
-<link rel="stylesheet" href="css/style.css?v=202612300421">
+<style>body{visibility:hidden}</style>
 </head>
 <body data-page="charts">
 <div class="wrap">
@@ -12,8 +12,21 @@
   <div class="tabs" id="tabs"></div>
   <div id="view"></div>
 </div>
-<script src="js/vendor/html2canvas.min.js?v=202612300421"></script>
-<script src="js/core.js?v=202612300421"></script>
-<script src="js/charts.js?v=202612300421"></script>
+<script>
+/* Loads the newest code every time: version.json is never cached */
+(function () {
+  var css = ["css/style.css"], js = ["js/vendor/html2canvas.min.js", "js/core.js", "js/charts.js"];
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .catch(function () { return { v: Date.now() }; })
+    .then(function (d) {
+      var left = css.length;
+      var show = function () { document.body.style.visibility = 'visible'; };
+      css.forEach(function (h) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h + '?v=' + d.v; l.onload = l.onerror = function () { if (--left === 0) show(); }; document.head.appendChild(l); });
+      if (!css.length) show();
+      setTimeout(show, 3000);
+      (function next(i) { if (i >= js.length) return; var s = document.createElement('script'); s.src = js[i] + '?v=' + d.v; s.onload = s.onerror = function () { next(i + 1); }; document.body.appendChild(s); })(0);
+    });
+})();
+</script>
 </body>
 </html>

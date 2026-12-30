@@ -14,3 +14,5 @@ Data lives in `data/`:
 - `game.json`: rarities, enchants, tier colors and descriptions, Unit Machine page link
 
 Unit images go in `images/units/` named like `withered-golden-freddy.png`.
+
+When code changes, update `version.json` so browsers load the new files right away.
