@@ -78,22 +78,22 @@
   });
 
   /* ---------------- unit view ---------------- */
-  const st = { id: null, lv: 0, enchant: 'none', shiny: false, dmgB: 'none', cdB: 'none', customDmg: 1.5, customCd: 0.7, vsBoss: false };
+  const st = { id: null, lv: 0, enchant: 'none', shiny: false, dmgB: 'none', rngB: 'none', customDmg: 1.5, customRng: 1.25, vsBoss: false };
   window.FNTD_MACHINE = { show: (id, scroll) => { document.querySelector('.tab[data-mode=unit]').click(); dir.hidden = true; show(id, scroll); } };
 
   function boostVal(kind) {
-    const sel = kind === 'dmg' ? st.dmgB : st.cdB;
+    const sel = kind === 'dmg' ? st.dmgB : st.rngB;
     if (sel === 'none') return 1;
-    if (sel === 'custom') return Number(kind === 'dmg' ? st.customDmg : st.customCd) || 1;
+    if (sel === 'custom') return Number(kind === 'dmg' ? st.customDmg : st.customRng) || 1;
     const [id, sh] = sel.split('|');
     const b = F.buffOf(F.byId[id], null, sh === 's');
-    return kind === 'dmg' ? b.dmg : b.cd;
+    return kind === 'dmg' ? b.dmg : b.rng;
   }
   function boostOptions(kind, cur) {
     const opts = [`<option value="none">None</option>`];
     boosters.forEach((u) => {
       ['', 's'].forEach((sh) => {
-        const b = F.buffOf(u, null, sh === 's'); const m = kind === 'dmg' ? b.dmg : b.cd;
+        const b = F.buffOf(u, null, sh === 's'); const m = kind === 'dmg' ? b.dmg : b.rng;
         if (m === 1) return;
         const v = u.id + '|' + sh;
         opts.push(`<option value="${v}" ${cur === v ? 'selected' : ''}>${F.esc(u.name)}${sh ? ' (Shiny)' : ''} · ${F.num(m, 3)}x</option>`);
@@ -133,7 +133,7 @@
       $('shiny').onclick = () => { st.shiny = !st.shiny; drawUnit(); };
       return;
     }
-    const o = { enchant: st.enchant, shiny: st.shiny, dmgBoost: boostVal('dmg'), cdBoost: boostVal('cd'), vsBoss: st.vsBoss };
+    const o = { enchant: st.enchant, shiny: st.shiny, dmgBoost: boostVal('dmg'), rngBoost: boostVal('rng'), vsBoss: st.vsBoss };
     const s = F.stats(u, st.lv, o);
     const ench = F.enchant[st.enchant];
     const cls = (k) => (s.mod[k] ? 'boosted' : '');
@@ -171,8 +171,8 @@
       <div class="opt"><label>Enchant</label><select id="ench">${F.game.enchants.map((e) => `<option value="${e.id}" ${e.id === st.enchant ? 'selected' : ''}>${F.esc(e.name)}</option>`).join('')}</select></div>
       ${support ? '' : `<div class="opt"><label>Damage boost (booster)</label><select id="dmgB">${boostOptions('dmg', st.dmgB)}</select>
         ${st.dmgB === 'custom' ? `<input class="num-in" id="cDmg" type="number" step="0.05" min="1" value="${st.customDmg}" style="margin-top:6px" title="Damage multiplier, like 1.5">` : ''}</div>
-      <div class="opt"><label>Speed boost (booster)</label><select id="cdB">${boostOptions('cd', st.cdB)}</select>
-        ${st.cdB === 'custom' ? `<input class="num-in" id="cCd" type="number" step="0.05" min="0.1" max="1" value="${st.customCd}" style="margin-top:6px" title="Cooldown multiplier, like 0.7">` : ''}</div>`}
+      <div class="opt"><label>Range boost (booster)</label><select id="rngB">${boostOptions('rng', st.rngB)}</select>
+        ${st.rngB === 'custom' ? `<input class="num-in" id="cRng" type="number" step="0.01" min="1" value="${st.customRng}" style="margin-top:6px" title="Range multiplier, like 1.25">` : ''}</div>`}
       ${ench && ench.boss ? `<div class="opt"><label>Target</label><div class="row"><span class="chip ${!st.vsBoss ? 'on' : ''}" data-boss="0">Normal</span><span class="chip ${st.vsBoss ? 'on' : ''}" data-boss="1">Boss</span></div></div>` : ''}
     </div>`;
 
@@ -195,9 +195,9 @@
     $('lvls').onclick = (e) => { const c = e.target.closest('[data-lv]'); if (c) { st.lv = +c.dataset.lv; drawUnit(); } };
     $('ench').onchange = (e) => { st.enchant = e.target.value; if (!F.enchant[st.enchant].boss) st.vsBoss = false; drawUnit(); };
     if ($('dmgB')) $('dmgB').onchange = (e) => { st.dmgB = e.target.value; drawUnit(); };
-    if ($('cdB')) $('cdB').onchange = (e) => { st.cdB = e.target.value; drawUnit(); };
+    if ($('rngB')) $('rngB').onchange = (e) => { st.rngB = e.target.value; drawUnit(); };
     if ($('cDmg')) $('cDmg').onchange = (e) => { st.customDmg = e.target.value; drawUnit(); };
-    if ($('cCd')) $('cCd').onchange = (e) => { st.customCd = e.target.value; drawUnit(); };
+    if ($('cRng')) $('cRng').onchange = (e) => { st.customRng = e.target.value; drawUnit(); };
     el.querySelectorAll('[data-boss]').forEach((c) => (c.onclick = () => { st.vsBoss = c.dataset.boss === '1'; drawUnit(); }));
   }
 
