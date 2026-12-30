@@ -1418,32 +1418,32 @@
    "levels": [
     {
      "cost": 25000,
-     "dmg": 750,
-     "cd": 3,
+     "dmg": 1000,
+     "cd": 2.75,
      "rng": 28,
      "type": "Circle AOE",
      "size": "10"
     },
     {
-     "cost": 30000,
-     "dmg": 1000,
-     "cd": 3,
+     "cost": 35000,
+     "dmg": 1340,
+     "cd": 2.5,
      "rng": 30,
      "type": "Circle AOE",
      "size": "10"
     },
     {
-     "cost": 40000,
-     "dmg": 1300,
-     "cd": 2.75,
+     "cost": 50000,
+     "dmg": 1740,
+     "cd": 2.3,
      "rng": 32,
      "type": "Circle AOE",
      "size": "10"
     },
     {
-     "cost": 50000,
-     "dmg": 1700,
-     "cd": 2.5,
+     "cost": 62000,
+     "dmg": 2250,
+     "cd": 2.1,
      "rng": 35,
      "type": "Circle AOE",
      "size": "10"
