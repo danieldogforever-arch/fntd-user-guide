@@ -1596,6 +1596,49 @@
     }
    ],
    "passive": ""
+  },
+  {
+   "id": "firework-freddy",
+   "name": "Firework Freddy",
+   "rarity": "Secret",
+   "category": "Starter",
+   "booster": false,
+   "maxPlacements": 4,
+   "levels": [
+    {
+     "cost": 400,
+     "dmg": 65,
+     "cd": 3.6,
+     "rng": 13,
+     "type": "Circle AOE",
+     "size": "27"
+    },
+    {
+     "cost": 800,
+     "dmg": 75,
+     "cd": 3,
+     "rng": 17,
+     "type": "Circle AOE",
+     "size": "27"
+    },
+    {
+     "cost": 1700,
+     "dmg": 95,
+     "cd": 2.6,
+     "rng": 20,
+     "type": "Circle AOE",
+     "size": "27"
+    },
+    {
+     "cost": 2027,
+     "dmg": 115,
+     "cd": 2,
+     "rng": 24,
+     "type": "Circle AOE",
+     "size": "27"
+    }
+   ],
+   "passive": ""
   }
  ]
 }
