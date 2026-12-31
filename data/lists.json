@@ -26,6 +26,7 @@
     "A": [
      "dark-frostbear",
      "rockin-bonnie",
+     "firework-freddy",
      "freddy-frostbear",
      "paperpals",
      "reindeer-withered-bonnie",
@@ -37,7 +38,6 @@
      "withered-foxy"
     ],
     "B": [
-     "firework-freddy",
      "shadow-freddy",
      "mangle",
      "baker-toy-chica",
@@ -68,11 +68,11 @@
     "endo-02",
     "dark-frostbear",
     "rockin-bonnie",
+    "firework-freddy",
     "pirate-withered-foxy",
     "baker-toy-chica",
     "withered-chica",
-    "festive-withered-foxy",
-    "freddy"
+    "festive-withered-foxy"
    ],
    "mode": "starter"
   },
