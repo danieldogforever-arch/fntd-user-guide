@@ -6,8 +6,7 @@
    "subtitle": "FNTD Legacy",
    "tiers": {
     "OP": [
-     "black-ice-freddy",
-     "endo-02"
+     "black-ice-freddy"
     ],
     "S": [
      "winter-soldier-bonnie",
@@ -17,6 +16,7 @@
      "blighted-endo-freddy",
      "withered-bonnie",
      "endo",
+     "endo-02",
      "nutcracker-chica",
      "frostborn-captain-foxy",
      "withered-golden-freddy",
@@ -32,12 +32,12 @@
      "reindeer-withered-bonnie",
      "bonnie",
      "puppet",
-     "pirate-withered-foxy",
-     "toy-bonnie",
-     "golden-freddy",
-     "withered-foxy"
+     "pirate-withered-foxy"
     ],
     "B": [
+     "toy-bonnie",
+     "golden-freddy",
+     "withered-foxy",
      "shadow-freddy",
      "mangle",
      "baker-toy-chica",
