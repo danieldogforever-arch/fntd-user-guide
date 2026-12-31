@@ -947,7 +947,7 @@
     },
     {
      "cost": 11000,
-     "dmg": 62,
+     "dmg": 65,
      "cd": 0.2,
      "rng": 17,
      "type": "Single"
@@ -967,8 +967,7 @@
      "type": "Single"
     }
    ],
-   "passive": "",
-   "outdated": "Levels 2 and 3 damage are estimates. Levels 1 and 4 are confirmed."
+   "passive": ""
   },
   {
    "id": "withered-golden-freddy",
@@ -1101,30 +1100,30 @@
    "levels": [
     {
      "cost": 13000,
-     "dmg": 58,
-     "cd": 0.2,
-     "rng": 10,
-     "type": "Single"
-    },
-    {
-     "cost": 16000,
-     "dmg": 75,
-     "cd": 0.2,
-     "rng": 11,
-     "type": "Single"
-    },
-    {
-     "cost": 22000,
-     "dmg": 95,
+     "dmg": 50,
      "cd": 0.2,
      "rng": 13,
      "type": "Single"
     },
     {
-     "cost": 30000,
-     "dmg": 126,
+     "cost": 16000,
+     "dmg": 65,
      "cd": 0.2,
      "rng": 15,
+     "type": "Single"
+    },
+    {
+     "cost": 22000,
+     "dmg": 85,
+     "cd": 0.2,
+     "rng": 18,
+     "type": "Single"
+    },
+    {
+     "cost": 30000,
+     "dmg": 115,
+     "cd": 0.2,
+     "rng": 21,
      "type": "Single"
     }
    ],
