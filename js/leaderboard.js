@@ -14,13 +14,14 @@
 
   function draw() {
     chipRow($('stage'), [['All', 'All'], ...F.game.stages.map((s) => [s, s])], 'stage');
-    chipRow($('mode'), [['total', 'Total DPS'], ['unit', 'DPS per placement']], 'mode');
+    if ($('powerNote')) $('powerNote').hidden = st.mode !== 'power';
+    chipRow($('mode'), [['total', 'Total DPS'], ['unit', 'DPS per placement'], ['power', 'Power']], 'mode');
     $('shiny').classList.toggle('on', st.shiny);
     $('boss').hidden = !F.enchant[st.enchant].boss; $('boss').classList.toggle('on', st.boss);
     const pool = F.units.filter((u) => st.stage === 'All' || u.category === st.stage);
     const rows = pool.filter((u) => F.hasStats(u)).map((u) => {
       const s = F.stats(u, null, { enchant: st.enchant, shiny: st.shiny, vsBoss: st.boss });
-      return { u, s, v: st.mode === 'total' ? s.total : s.dps };
+      return { u, s, v: st.mode === 'power' ? (s.total * s.rng) / 100 : st.mode === 'total' ? s.total : s.dps };
     }).filter((r) => r.v > 0).sort((a, b) => b.v - a.v);
     const max = rows.length ? rows[0].v : 1;
     $('lb').innerHTML = rows.map((r, i) => `<a class="lbrow" ${F.linkAttrs(r.u.id)}>
@@ -28,7 +29,7 @@
       <div><div class="nm">${F.esc(r.u.name)}</div>
         <div class="row" style="gap:5px;margin-top:3px">${r.s.type ? `<span class="pill type">${F.esc(F.typeLabel(r.u))}</span>` : ''}<span class="pill">×${r.s.placements}</span><span class="pill cost">${F.money(F.placeCost(r.u))}</span></div>
         <div class="bar"><i style="width:${(r.v / max) * 100}%"></i></div></div>
-      <div class="val">${F.num(r.v)}<small>${st.mode === 'total' ? 'total DPS' : 'DPS / unit'}</small></div></a>`).join('')
+      <div class="val">${F.num(r.v)}<small>${st.mode === 'power' ? 'power (' + F.num(r.s.total) + ' DPS × ' + F.num(r.s.rng, 1) + ' range)' : st.mode === 'total' ? 'total DPS' : 'DPS / unit'}</small></div></a>`).join('')
       || '<div class="panel muted">No units with stats in this group yet.</div>';
     const missing = pool.filter((u) => !F.hasStats(u)).length;
     const boosters = pool.filter((u) => F.hasStats(u) && F.isBooster(u) && !(F.stats(u).dps > 0)).length;
